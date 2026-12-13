@@ -1,0 +1,26 @@
+[
+  {
+    "id": "5f9544ec-8ba6-441b-bdbb-1d22cb27e13f",
+    "customerId": "c9d7eca3-294c-460b-9f19-97dc2b559b4b",
+    "address": "14 Jalan Finch, 40100 Shah Alam, Selangor, MY",
+    "isPrimary": true
+  },
+  {
+    "id": "a67cdc9d-2068-43c9-8742-f4ad95370be2",
+    "customerId": "3ee9b4af-7fd4-4f54-ae74-7ae9f31bf062",
+    "address": "7 Lorong Cove, 30000 Ipoh, Perak, MY",
+    "isPrimary": true
+  },
+  {
+    "id": "573cd5a3-1fbb-4912-86ea-26b14cc6a280",
+    "customerId": "dea41b3c-e96e-4efa-ae09-88048540e35e",
+    "address": "23 Jalan Larch, 93000 Kuching, Sarawak, MY",
+    "isPrimary": true
+  },
+  {
+    "id": "b0e9edb5-aa01-47e7-8336-23b48e8d1b9e",
+    "customerId": "c9d7eca3-294c-460b-9f19-97dc2b559b4b",
+    "address": "9 Jalan Nest, 41000 Klang, Selangor, MY",
+    "isPrimary": false
+  }
+]

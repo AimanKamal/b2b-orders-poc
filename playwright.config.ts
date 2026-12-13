@@ -1,6 +1,8 @@
 import { defineConfig } from "@playwright/test";
 
-const baseURL = "http://127.0.0.1:3000";
+const baseURL = "http://localhost:3100";
+const root = "build/.playwright";
+const sources = ["app", "components", "contracts", "data", "lib", "public"];
 
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -12,8 +14,16 @@ export default defineConfig({
     trace: "retain-on-failure",
   },
   webServer: {
-    command: "npm run dev -- --hostname 127.0.0.1 --port 3000",
+    // Separate Next's dev lock, cache and generated types from the owner server.
+    command: [
+      `mkdir -p ${root}`,
+      // Refresh only generated source copies so removed routes cannot survive a rerun.
+      `rm -rf ${sources.map((dir) => `${root}/${dir}`).join(" ")}`,
+      `cp -R ${sources.join(" ")} tsconfig.json playwright/server/next.config.ts ${root}/`,
+      `npm run dev -- ${root} --hostname localhost --port 3100`,
+    ].join(" && "),
     url: baseURL,
-    reuseExistingServer: true,
+    reuseExistingServer: false,
+    gracefulShutdown: { signal: "SIGTERM", timeout: 5000 },
   },
 });

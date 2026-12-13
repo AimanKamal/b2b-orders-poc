@@ -1,12 +1,14 @@
+import customers from "@/data/customers.json";
+import supplier from "@/data/supplier.json";
 import type { Role } from "@/contracts/domain";
 
 export type MockAccount = { id: string; name: string; role: Role };
 
 export const accounts: MockAccount[] = [
-  { id: "fern", name: "Fern & Finch Retail", role: "CUSTOMER" },
-  { id: "cove", name: "Copper Cove Grocers", role: "CUSTOMER" },
-  { id: "larch", name: "Larch Lane Market", role: "CUSTOMER" },
-  { id: "harbor", name: "Blue Harbor Wholesale", role: "SUPPLIER" },
+  ...customers.map(({ accountId, name }): MockAccount => ({
+    id: accountId, name, role: "CUSTOMER",
+  })),
+  { id: supplier.accountId, name: supplier.name, role: "SUPPLIER" },
 ];
 
 export const roleNames: Record<Role, string> = {

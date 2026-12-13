@@ -1,0 +1,42 @@
+[
+  {
+    "id": "f09579d9-20f1-44a6-a5bd-6ad69ced94c8",
+    "name": "Jasmine rice 5 kg",
+    "unitPrice": "25.90"
+  },
+  {
+    "id": "3747fa7d-e0a6-43c2-999f-22f82b600a16",
+    "name": "Rolled oats 1 kg",
+    "unitPrice": "12.80"
+  },
+  {
+    "id": "440e360b-77bc-4c83-9ee3-5f51ecff6eef",
+    "name": "Coconut milk 400 ml",
+    "unitPrice": "4.50"
+  },
+  {
+    "id": "bebe73a0-2990-4b87-a995-aaec2997a8b9",
+    "name": "Palm sugar 500 g",
+    "unitPrice": "7.65"
+  },
+  {
+    "id": "fef59e3e-6020-4076-bd47-1daa3c69662e",
+    "name": "Sea salt 250 g",
+    "unitPrice": "3.20"
+  },
+  {
+    "id": "08911642-2df9-483f-8a04-c75622b2a945",
+    "name": "Black tea 100 bags",
+    "unitPrice": "16.80"
+  },
+  {
+    "id": "98fc4c35-9466-4c1e-8880-729c2a92d5cc",
+    "name": "Ground coffee 500 g",
+    "unitPrice": "34.90"
+  },
+  {
+    "id": "5880a42c-6c33-47ef-b5fe-d34cd13242b1",
+    "name": "Sunflower oil 1 L",
+    "unitPrice": "11.25"
+  }
+]
