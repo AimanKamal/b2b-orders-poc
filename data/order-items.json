@@ -1,0 +1,812 @@
+[
+  {
+    "id": "6349e6d8-4aea-4614-ba4b-fe767aa0c3c6",
+    "orderId": "f6e69252-4b02-4192-84b8-d396665d166a",
+    "productId": "f09579d9-20f1-44a6-a5bd-6ad69ced94c8",
+    "productNameSnapshot": "Jasmine rice 5 kg",
+    "unitPriceSnapshot": "25.90",
+    "quantity": 2,
+    "lineTotal": "51.80"
+  },
+  {
+    "id": "a41e74bc-8a69-4f34-9d16-c220cb40b2f2",
+    "orderId": "dce07a0a-3574-48e1-84cf-c017295562cc",
+    "productId": "3747fa7d-e0a6-43c2-999f-22f82b600a16",
+    "productNameSnapshot": "Rolled oats 1 kg",
+    "unitPriceSnapshot": "12.80",
+    "quantity": 5,
+    "lineTotal": "64.00"
+  },
+  {
+    "id": "a75891f8-d3aa-4427-8ab7-76b48aa3261c",
+    "orderId": "dce07a0a-3574-48e1-84cf-c017295562cc",
+    "productId": "440e360b-77bc-4c83-9ee3-5f51ecff6eef",
+    "productNameSnapshot": "Coconut milk 400 ml",
+    "unitPriceSnapshot": "4.50",
+    "quantity": 12,
+    "lineTotal": "54.00"
+  },
+  {
+    "id": "1de7aded-9d59-4e51-b965-f6582b62c909",
+    "orderId": "ec43d4b7-2d3f-46ea-a145-50f7c437e0f6",
+    "productId": "440e360b-77bc-4c83-9ee3-5f51ecff6eef",
+    "productNameSnapshot": "Coconut milk 400 ml",
+    "unitPriceSnapshot": "4.50",
+    "quantity": 8,
+    "lineTotal": "36.00"
+  },
+  {
+    "id": "67752a39-054f-4474-9942-74ca6f880eac",
+    "orderId": "ec43d4b7-2d3f-46ea-a145-50f7c437e0f6",
+    "productId": "bebe73a0-2990-4b87-a995-aaec2997a8b9",
+    "productNameSnapshot": "Palm sugar 500 g",
+    "unitPriceSnapshot": "7.65",
+    "quantity": 15,
+    "lineTotal": "114.75"
+  },
+  {
+    "id": "a391923a-d334-4748-93cc-e2b5d1804fef",
+    "orderId": "ec43d4b7-2d3f-46ea-a145-50f7c437e0f6",
+    "productId": "fef59e3e-6020-4076-bd47-1daa3c69662e",
+    "productNameSnapshot": "Sea salt 250 g",
+    "unitPriceSnapshot": "3.20",
+    "quantity": 3,
+    "lineTotal": "9.60"
+  },
+  {
+    "id": "0bf88c6f-9d84-458a-9224-f383166242da",
+    "orderId": "dba33442-0955-418c-8149-f0934e7408ca",
+    "productId": "bebe73a0-2990-4b87-a995-aaec2997a8b9",
+    "productNameSnapshot": "Palm sugar 500 g",
+    "unitPriceSnapshot": "7.65",
+    "quantity": 11,
+    "lineTotal": "84.15"
+  },
+  {
+    "id": "09c96b6e-b026-459d-ad06-8b8421955d3a",
+    "orderId": "8d1b44cb-c9e8-4736-862f-a75614a32d37",
+    "productId": "fef59e3e-6020-4076-bd47-1daa3c69662e",
+    "productNameSnapshot": "Sea salt 250 g",
+    "unitPriceSnapshot": "3.20",
+    "quantity": 14,
+    "lineTotal": "44.80"
+  },
+  {
+    "id": "fa9df3ea-15e9-4ff0-a525-fe78e36106b2",
+    "orderId": "8d1b44cb-c9e8-4736-862f-a75614a32d37",
+    "productId": "08911642-2df9-483f-8a04-c75622b2a945",
+    "productNameSnapshot": "Black tea 100 bags",
+    "unitPriceSnapshot": "16.80",
+    "quantity": 2,
+    "lineTotal": "33.60"
+  },
+  {
+    "id": "0d665538-7b67-4ba2-86c7-2ce4e77e04a4",
+    "orderId": "f2b6da9a-2c11-486e-8ce6-96059aa59ba7",
+    "productId": "08911642-2df9-483f-8a04-c75622b2a945",
+    "productNameSnapshot": "Black tea 100 bags",
+    "unitPriceSnapshot": "16.80",
+    "quantity": 17,
+    "lineTotal": "285.60"
+  },
+  {
+    "id": "662888d9-1e18-4360-b3da-ea2acca34e34",
+    "orderId": "f2b6da9a-2c11-486e-8ce6-96059aa59ba7",
+    "productId": "98fc4c35-9466-4c1e-8880-729c2a92d5cc",
+    "productNameSnapshot": "Ground coffee 500 g",
+    "unitPriceSnapshot": "34.90",
+    "quantity": 5,
+    "lineTotal": "174.50"
+  },
+  {
+    "id": "a4562e97-e7df-4bd8-a231-6b68e0e1ab09",
+    "orderId": "f2b6da9a-2c11-486e-8ce6-96059aa59ba7",
+    "productId": "5880a42c-6c33-47ef-b5fe-d34cd13242b1",
+    "productNameSnapshot": "Sunflower oil 1 L",
+    "unitPriceSnapshot": "11.25",
+    "quantity": 12,
+    "lineTotal": "135.00"
+  },
+  {
+    "id": "0181b96d-930a-4cbc-b699-c525766e3451",
+    "orderId": "17aa68fe-ec77-499f-b54c-7ca23859edbd",
+    "productId": "98fc4c35-9466-4c1e-8880-729c2a92d5cc",
+    "productNameSnapshot": "Ground coffee 500 g",
+    "unitPriceSnapshot": "34.90",
+    "quantity": 20,
+    "lineTotal": "698.00"
+  },
+  {
+    "id": "2cf5bcbd-50d3-48c6-b350-69523a01abbe",
+    "orderId": "0b00d38c-9159-4cd3-9b57-4ef7701fa60d",
+    "productId": "5880a42c-6c33-47ef-b5fe-d34cd13242b1",
+    "productNameSnapshot": "Sunflower oil 1 L",
+    "unitPriceSnapshot": "11.25",
+    "quantity": 4,
+    "lineTotal": "45.00"
+  },
+  {
+    "id": "4c41554a-4e02-4968-aa64-910d907b97ae",
+    "orderId": "0b00d38c-9159-4cd3-9b57-4ef7701fa60d",
+    "productId": "f09579d9-20f1-44a6-a5bd-6ad69ced94c8",
+    "productNameSnapshot": "Jasmine rice 5 kg",
+    "unitPriceSnapshot": "25.90",
+    "quantity": 11,
+    "lineTotal": "284.90"
+  },
+  {
+    "id": "06a3f860-7a2d-48cc-a21d-da463efba067",
+    "orderId": "2fb2c213-8572-436b-a498-fed1de77b4ec",
+    "productId": "f09579d9-20f1-44a6-a5bd-6ad69ced94c8",
+    "productNameSnapshot": "Jasmine rice 5 kg",
+    "unitPriceSnapshot": "25.90",
+    "quantity": 7,
+    "lineTotal": "181.30"
+  },
+  {
+    "id": "2d4aa064-af4a-4e56-b561-5676d9d641f1",
+    "orderId": "2fb2c213-8572-436b-a498-fed1de77b4ec",
+    "productId": "3747fa7d-e0a6-43c2-999f-22f82b600a16",
+    "productNameSnapshot": "Rolled oats 1 kg",
+    "unitPriceSnapshot": "12.80",
+    "quantity": 14,
+    "lineTotal": "179.20"
+  },
+  {
+    "id": "00d25ccf-7913-4307-baa8-5b86eb7eb29c",
+    "orderId": "2fb2c213-8572-436b-a498-fed1de77b4ec",
+    "productId": "440e360b-77bc-4c83-9ee3-5f51ecff6eef",
+    "productNameSnapshot": "Coconut milk 400 ml",
+    "unitPriceSnapshot": "4.50",
+    "quantity": 2,
+    "lineTotal": "9.00"
+  },
+  {
+    "id": "d2d46f55-6d0d-4c0c-bc37-0c8a9326d451",
+    "orderId": "a6b38c37-ae81-4e79-a192-27e0a3731a6d",
+    "productId": "3747fa7d-e0a6-43c2-999f-22f82b600a16",
+    "productNameSnapshot": "Rolled oats 1 kg",
+    "unitPriceSnapshot": "12.80",
+    "quantity": 10,
+    "lineTotal": "128.00"
+  },
+  {
+    "id": "f931ea11-53ac-4a0b-934e-64af4e8c2a9d",
+    "orderId": "97d7d28a-7972-4d3c-9a95-6dd5ee7e44fa",
+    "productId": "440e360b-77bc-4c83-9ee3-5f51ecff6eef",
+    "productNameSnapshot": "Coconut milk 400 ml",
+    "unitPriceSnapshot": "4.50",
+    "quantity": 13,
+    "lineTotal": "58.50"
+  },
+  {
+    "id": "b0cf8343-d4a8-4889-a01c-1d1c3c7a2980",
+    "orderId": "97d7d28a-7972-4d3c-9a95-6dd5ee7e44fa",
+    "productId": "bebe73a0-2990-4b87-a995-aaec2997a8b9",
+    "productNameSnapshot": "Palm sugar 500 g",
+    "unitPriceSnapshot": "7.65",
+    "quantity": 20,
+    "lineTotal": "153.00"
+  },
+  {
+    "id": "14663ecb-eb91-4905-b791-8223d3eb8520",
+    "orderId": "0a9f78ff-7f31-413b-aac8-9906f3e26c81",
+    "productId": "bebe73a0-2990-4b87-a995-aaec2997a8b9",
+    "productNameSnapshot": "Palm sugar 500 g",
+    "unitPriceSnapshot": "7.65",
+    "quantity": 16,
+    "lineTotal": "122.40"
+  },
+  {
+    "id": "5ff01d66-65c7-4113-874f-eb4b92722d23",
+    "orderId": "0a9f78ff-7f31-413b-aac8-9906f3e26c81",
+    "productId": "fef59e3e-6020-4076-bd47-1daa3c69662e",
+    "productNameSnapshot": "Sea salt 250 g",
+    "unitPriceSnapshot": "3.20",
+    "quantity": 4,
+    "lineTotal": "12.80"
+  },
+  {
+    "id": "3c0f4328-5d09-4c47-8607-9542d7fc193c",
+    "orderId": "0a9f78ff-7f31-413b-aac8-9906f3e26c81",
+    "productId": "08911642-2df9-483f-8a04-c75622b2a945",
+    "productNameSnapshot": "Black tea 100 bags",
+    "unitPriceSnapshot": "16.80",
+    "quantity": 11,
+    "lineTotal": "184.80"
+  },
+  {
+    "id": "02f8119c-3a9a-4dc0-803f-bbb526faa2c5",
+    "orderId": "1213df45-b979-45c5-a56e-e5c85de5d171",
+    "productId": "fef59e3e-6020-4076-bd47-1daa3c69662e",
+    "productNameSnapshot": "Sea salt 250 g",
+    "unitPriceSnapshot": "3.20",
+    "quantity": 19,
+    "lineTotal": "60.80"
+  },
+  {
+    "id": "a3238bf3-8e81-4460-af41-9412290b9612",
+    "orderId": "35e78cfc-01a8-43be-8535-a1ee0a7c1137",
+    "productId": "08911642-2df9-483f-8a04-c75622b2a945",
+    "productNameSnapshot": "Black tea 100 bags",
+    "unitPriceSnapshot": "16.80",
+    "quantity": 3,
+    "lineTotal": "50.40"
+  },
+  {
+    "id": "bb2481fa-f3f1-4873-b74d-fd40cb7da138",
+    "orderId": "35e78cfc-01a8-43be-8535-a1ee0a7c1137",
+    "productId": "98fc4c35-9466-4c1e-8880-729c2a92d5cc",
+    "productNameSnapshot": "Ground coffee 500 g",
+    "unitPriceSnapshot": "34.90",
+    "quantity": 10,
+    "lineTotal": "349.00"
+  },
+  {
+    "id": "33c2a9fe-5117-47cc-822a-83819ed91d03",
+    "orderId": "7c6f1894-5d12-4967-82f7-cdba88a3458c",
+    "productId": "98fc4c35-9466-4c1e-8880-729c2a92d5cc",
+    "productNameSnapshot": "Ground coffee 500 g",
+    "unitPriceSnapshot": "34.90",
+    "quantity": 6,
+    "lineTotal": "209.40"
+  },
+  {
+    "id": "0e0c73c6-4ac9-412e-8197-c9b7f63f42bb",
+    "orderId": "7c6f1894-5d12-4967-82f7-cdba88a3458c",
+    "productId": "5880a42c-6c33-47ef-b5fe-d34cd13242b1",
+    "productNameSnapshot": "Sunflower oil 1 L",
+    "unitPriceSnapshot": "11.25",
+    "quantity": 13,
+    "lineTotal": "146.25"
+  },
+  {
+    "id": "bbb5c873-3dab-42a7-8af8-1ee1ea51dea3",
+    "orderId": "7c6f1894-5d12-4967-82f7-cdba88a3458c",
+    "productId": "f09579d9-20f1-44a6-a5bd-6ad69ced94c8",
+    "productNameSnapshot": "Jasmine rice 5 kg",
+    "unitPriceSnapshot": "25.90",
+    "quantity": 20,
+    "lineTotal": "518.00"
+  },
+  {
+    "id": "b1340916-d1d6-4eec-804b-d2efdb3457b3",
+    "orderId": "e0a66f02-3769-49a4-a500-5a3e36f26ae9",
+    "productId": "5880a42c-6c33-47ef-b5fe-d34cd13242b1",
+    "productNameSnapshot": "Sunflower oil 1 L",
+    "unitPriceSnapshot": "11.25",
+    "quantity": 9,
+    "lineTotal": "101.25"
+  },
+  {
+    "id": "a8eb3c43-0937-4afe-986b-2e1d18efec3d",
+    "orderId": "aa6d577b-fb9c-499d-b8e1-1248f1816d92",
+    "productId": "f09579d9-20f1-44a6-a5bd-6ad69ced94c8",
+    "productNameSnapshot": "Jasmine rice 5 kg",
+    "unitPriceSnapshot": "25.90",
+    "quantity": 12,
+    "lineTotal": "310.80"
+  },
+  {
+    "id": "6d5a54c5-2c01-4b40-973a-98cff9593277",
+    "orderId": "aa6d577b-fb9c-499d-b8e1-1248f1816d92",
+    "productId": "3747fa7d-e0a6-43c2-999f-22f82b600a16",
+    "productNameSnapshot": "Rolled oats 1 kg",
+    "unitPriceSnapshot": "12.80",
+    "quantity": 19,
+    "lineTotal": "243.20"
+  },
+  {
+    "id": "70f556c0-7b71-4509-a2c7-6312ffb09f99",
+    "orderId": "d3441fb3-f2c2-403e-8721-639facd2faf9",
+    "productId": "3747fa7d-e0a6-43c2-999f-22f82b600a16",
+    "productNameSnapshot": "Rolled oats 1 kg",
+    "unitPriceSnapshot": "12.80",
+    "quantity": 15,
+    "lineTotal": "192.00"
+  },
+  {
+    "id": "ba8780b5-e11f-45f6-9504-e9d83041f928",
+    "orderId": "d3441fb3-f2c2-403e-8721-639facd2faf9",
+    "productId": "440e360b-77bc-4c83-9ee3-5f51ecff6eef",
+    "productNameSnapshot": "Coconut milk 400 ml",
+    "unitPriceSnapshot": "4.50",
+    "quantity": 3,
+    "lineTotal": "13.50"
+  },
+  {
+    "id": "3d4e0720-dd60-4ea5-8335-360fee62609f",
+    "orderId": "d3441fb3-f2c2-403e-8721-639facd2faf9",
+    "productId": "bebe73a0-2990-4b87-a995-aaec2997a8b9",
+    "productNameSnapshot": "Palm sugar 500 g",
+    "unitPriceSnapshot": "7.65",
+    "quantity": 10,
+    "lineTotal": "76.50"
+  },
+  {
+    "id": "6696db91-e259-4a6d-935d-300a000a5e1a",
+    "orderId": "158b221d-838c-4d24-a94a-1cd5502f02d4",
+    "productId": "440e360b-77bc-4c83-9ee3-5f51ecff6eef",
+    "productNameSnapshot": "Coconut milk 400 ml",
+    "unitPriceSnapshot": "4.50",
+    "quantity": 18,
+    "lineTotal": "81.00"
+  },
+  {
+    "id": "e5265e85-b504-4cc5-bc94-fbcbdb20c289",
+    "orderId": "45c63937-394b-4a14-b078-dbdb85e1cb3d",
+    "productId": "bebe73a0-2990-4b87-a995-aaec2997a8b9",
+    "productNameSnapshot": "Palm sugar 500 g",
+    "unitPriceSnapshot": "7.65",
+    "quantity": 2,
+    "lineTotal": "15.30"
+  },
+  {
+    "id": "681216e5-59fd-4803-b2db-73c0c48a142e",
+    "orderId": "45c63937-394b-4a14-b078-dbdb85e1cb3d",
+    "productId": "fef59e3e-6020-4076-bd47-1daa3c69662e",
+    "productNameSnapshot": "Sea salt 250 g",
+    "unitPriceSnapshot": "3.20",
+    "quantity": 9,
+    "lineTotal": "28.80"
+  },
+  {
+    "id": "f8143325-08de-4862-81cc-1fbaa89b8fe0",
+    "orderId": "957b73ba-af95-4f77-a895-c19579877902",
+    "productId": "fef59e3e-6020-4076-bd47-1daa3c69662e",
+    "productNameSnapshot": "Sea salt 250 g",
+    "unitPriceSnapshot": "3.20",
+    "quantity": 5,
+    "lineTotal": "16.00"
+  },
+  {
+    "id": "9c5713b3-3ce7-4cc1-8802-13683c377394",
+    "orderId": "957b73ba-af95-4f77-a895-c19579877902",
+    "productId": "08911642-2df9-483f-8a04-c75622b2a945",
+    "productNameSnapshot": "Black tea 100 bags",
+    "unitPriceSnapshot": "16.80",
+    "quantity": 12,
+    "lineTotal": "201.60"
+  },
+  {
+    "id": "9bcfe596-2d5a-4c11-9b67-a5043317e248",
+    "orderId": "957b73ba-af95-4f77-a895-c19579877902",
+    "productId": "98fc4c35-9466-4c1e-8880-729c2a92d5cc",
+    "productNameSnapshot": "Ground coffee 500 g",
+    "unitPriceSnapshot": "34.90",
+    "quantity": 19,
+    "lineTotal": "663.10"
+  },
+  {
+    "id": "84348e32-21d1-44f4-b781-c183b2d791da",
+    "orderId": "f739047c-0d53-4feb-8910-fdbbdb6c8c6b",
+    "productId": "08911642-2df9-483f-8a04-c75622b2a945",
+    "productNameSnapshot": "Black tea 100 bags",
+    "unitPriceSnapshot": "16.80",
+    "quantity": 8,
+    "lineTotal": "134.40"
+  },
+  {
+    "id": "c13a9fee-c3cb-4f41-9de8-75cafb75ab2a",
+    "orderId": "54e0bfcd-dd7a-4e0c-9f47-41a240c4d5de",
+    "productId": "98fc4c35-9466-4c1e-8880-729c2a92d5cc",
+    "productNameSnapshot": "Ground coffee 500 g",
+    "unitPriceSnapshot": "34.90",
+    "quantity": 11,
+    "lineTotal": "383.90"
+  },
+  {
+    "id": "237de27c-8640-4bbd-85a6-e68b686d5fbd",
+    "orderId": "54e0bfcd-dd7a-4e0c-9f47-41a240c4d5de",
+    "productId": "5880a42c-6c33-47ef-b5fe-d34cd13242b1",
+    "productNameSnapshot": "Sunflower oil 1 L",
+    "unitPriceSnapshot": "11.25",
+    "quantity": 18,
+    "lineTotal": "202.50"
+  },
+  {
+    "id": "dd32db9c-203b-4dd1-899b-7f75ff8f5603",
+    "orderId": "fab1915c-b4f2-4857-86ba-b8438547e85f",
+    "productId": "5880a42c-6c33-47ef-b5fe-d34cd13242b1",
+    "productNameSnapshot": "Sunflower oil 1 L",
+    "unitPriceSnapshot": "11.25",
+    "quantity": 14,
+    "lineTotal": "157.50"
+  },
+  {
+    "id": "191478f6-55c1-4dc7-833c-7ee2ea0c9b67",
+    "orderId": "fab1915c-b4f2-4857-86ba-b8438547e85f",
+    "productId": "f09579d9-20f1-44a6-a5bd-6ad69ced94c8",
+    "productNameSnapshot": "Jasmine rice 5 kg",
+    "unitPriceSnapshot": "25.90",
+    "quantity": 2,
+    "lineTotal": "51.80"
+  },
+  {
+    "id": "846ea285-6a6a-4c18-b19c-662716828349",
+    "orderId": "fab1915c-b4f2-4857-86ba-b8438547e85f",
+    "productId": "3747fa7d-e0a6-43c2-999f-22f82b600a16",
+    "productNameSnapshot": "Rolled oats 1 kg",
+    "unitPriceSnapshot": "12.80",
+    "quantity": 9,
+    "lineTotal": "115.20"
+  },
+  {
+    "id": "c8c55513-2f4a-4bab-af66-3aec3fb882f6",
+    "orderId": "9d2dbfd2-3aea-41a5-9db6-788de42fef50",
+    "productId": "f09579d9-20f1-44a6-a5bd-6ad69ced94c8",
+    "productNameSnapshot": "Jasmine rice 5 kg",
+    "unitPriceSnapshot": "25.90",
+    "quantity": 17,
+    "lineTotal": "440.30"
+  },
+  {
+    "id": "7295d9bb-a927-4c7a-a84b-f690fef227b3",
+    "orderId": "b3133303-cfe1-42a6-a7e3-95d0ea7c8768",
+    "productId": "3747fa7d-e0a6-43c2-999f-22f82b600a16",
+    "productNameSnapshot": "Rolled oats 1 kg",
+    "unitPriceSnapshot": "12.80",
+    "quantity": 20,
+    "lineTotal": "256.00"
+  },
+  {
+    "id": "ed6614da-18f1-4971-b912-99950b3ceda1",
+    "orderId": "b3133303-cfe1-42a6-a7e3-95d0ea7c8768",
+    "productId": "440e360b-77bc-4c83-9ee3-5f51ecff6eef",
+    "productNameSnapshot": "Coconut milk 400 ml",
+    "unitPriceSnapshot": "4.50",
+    "quantity": 8,
+    "lineTotal": "36.00"
+  },
+  {
+    "id": "59f8e19f-9c6a-4297-92f1-96a3214e8517",
+    "orderId": "8201e716-df27-43af-a3d5-848f1f34cd06",
+    "productId": "440e360b-77bc-4c83-9ee3-5f51ecff6eef",
+    "productNameSnapshot": "Coconut milk 400 ml",
+    "unitPriceSnapshot": "4.50",
+    "quantity": 4,
+    "lineTotal": "18.00"
+  },
+  {
+    "id": "76512bb7-fc2d-4c1d-9055-da28f5ae0977",
+    "orderId": "8201e716-df27-43af-a3d5-848f1f34cd06",
+    "productId": "bebe73a0-2990-4b87-a995-aaec2997a8b9",
+    "productNameSnapshot": "Palm sugar 500 g",
+    "unitPriceSnapshot": "7.65",
+    "quantity": 11,
+    "lineTotal": "84.15"
+  },
+  {
+    "id": "3e987c56-160c-4f0e-921c-c99fffe28020",
+    "orderId": "8201e716-df27-43af-a3d5-848f1f34cd06",
+    "productId": "fef59e3e-6020-4076-bd47-1daa3c69662e",
+    "productNameSnapshot": "Sea salt 250 g",
+    "unitPriceSnapshot": "3.20",
+    "quantity": 18,
+    "lineTotal": "57.60"
+  },
+  {
+    "id": "3349f376-c853-4692-bd66-6a040d37e926",
+    "orderId": "e0697ff5-7025-43b7-b0d2-aa0e6854fe18",
+    "productId": "bebe73a0-2990-4b87-a995-aaec2997a8b9",
+    "productNameSnapshot": "Palm sugar 500 g",
+    "unitPriceSnapshot": "7.65",
+    "quantity": 7,
+    "lineTotal": "53.55"
+  },
+  {
+    "id": "78eac246-4807-4922-be92-89d5365aa39f",
+    "orderId": "61a590b5-4d96-42f9-8ede-ceb90ea47def",
+    "productId": "fef59e3e-6020-4076-bd47-1daa3c69662e",
+    "productNameSnapshot": "Sea salt 250 g",
+    "unitPriceSnapshot": "3.20",
+    "quantity": 10,
+    "lineTotal": "32.00"
+  },
+  {
+    "id": "3136cb0f-1175-45a3-ab99-a21c9570991d",
+    "orderId": "61a590b5-4d96-42f9-8ede-ceb90ea47def",
+    "productId": "08911642-2df9-483f-8a04-c75622b2a945",
+    "productNameSnapshot": "Black tea 100 bags",
+    "unitPriceSnapshot": "16.80",
+    "quantity": 17,
+    "lineTotal": "285.60"
+  },
+  {
+    "id": "cf6ebcb6-be7e-437d-992e-a7db06116c96",
+    "orderId": "2d37133f-1cfb-495b-bd10-a2e8b13ffc9c",
+    "productId": "08911642-2df9-483f-8a04-c75622b2a945",
+    "productNameSnapshot": "Black tea 100 bags",
+    "unitPriceSnapshot": "16.80",
+    "quantity": 13,
+    "lineTotal": "218.40"
+  },
+  {
+    "id": "c1e050ca-b2e1-49b2-9f05-1466ecc79bb2",
+    "orderId": "2d37133f-1cfb-495b-bd10-a2e8b13ffc9c",
+    "productId": "98fc4c35-9466-4c1e-8880-729c2a92d5cc",
+    "productNameSnapshot": "Ground coffee 500 g",
+    "unitPriceSnapshot": "34.90",
+    "quantity": 20,
+    "lineTotal": "698.00"
+  },
+  {
+    "id": "f129436b-0fa9-4830-aae7-356308f01108",
+    "orderId": "2d37133f-1cfb-495b-bd10-a2e8b13ffc9c",
+    "productId": "5880a42c-6c33-47ef-b5fe-d34cd13242b1",
+    "productNameSnapshot": "Sunflower oil 1 L",
+    "unitPriceSnapshot": "11.25",
+    "quantity": 8,
+    "lineTotal": "90.00"
+  },
+  {
+    "id": "00bab929-f708-4d92-8b06-4f3845ffda58",
+    "orderId": "6b10af0b-6f27-4efb-9a58-d1b3b125d05d",
+    "productId": "98fc4c35-9466-4c1e-8880-729c2a92d5cc",
+    "productNameSnapshot": "Ground coffee 500 g",
+    "unitPriceSnapshot": "34.90",
+    "quantity": 16,
+    "lineTotal": "558.40"
+  },
+  {
+    "id": "bc87a865-c983-4f94-b4d0-4708f83434ba",
+    "orderId": "9094a9ed-7f60-45c7-b0ee-0530a6b589c2",
+    "productId": "5880a42c-6c33-47ef-b5fe-d34cd13242b1",
+    "productNameSnapshot": "Sunflower oil 1 L",
+    "unitPriceSnapshot": "11.25",
+    "quantity": 19,
+    "lineTotal": "213.75"
+  },
+  {
+    "id": "305d9a03-b281-4b66-8172-b6c73bd0b198",
+    "orderId": "9094a9ed-7f60-45c7-b0ee-0530a6b589c2",
+    "productId": "f09579d9-20f1-44a6-a5bd-6ad69ced94c8",
+    "productNameSnapshot": "Jasmine rice 5 kg",
+    "unitPriceSnapshot": "25.90",
+    "quantity": 7,
+    "lineTotal": "181.30"
+  },
+  {
+    "id": "30e1cf6f-eeae-4564-89ff-e5d79a746b39",
+    "orderId": "3a7e7460-00db-42db-b6dc-fbd55dd2d368",
+    "productId": "f09579d9-20f1-44a6-a5bd-6ad69ced94c8",
+    "productNameSnapshot": "Jasmine rice 5 kg",
+    "unitPriceSnapshot": "25.90",
+    "quantity": 3,
+    "lineTotal": "77.70"
+  },
+  {
+    "id": "3adf2cb0-7113-471d-a43b-8127d78ef7bd",
+    "orderId": "3a7e7460-00db-42db-b6dc-fbd55dd2d368",
+    "productId": "3747fa7d-e0a6-43c2-999f-22f82b600a16",
+    "productNameSnapshot": "Rolled oats 1 kg",
+    "unitPriceSnapshot": "12.80",
+    "quantity": 10,
+    "lineTotal": "128.00"
+  },
+  {
+    "id": "b3c9ef46-807c-451f-b88e-6f486f51d140",
+    "orderId": "3a7e7460-00db-42db-b6dc-fbd55dd2d368",
+    "productId": "440e360b-77bc-4c83-9ee3-5f51ecff6eef",
+    "productNameSnapshot": "Coconut milk 400 ml",
+    "unitPriceSnapshot": "4.50",
+    "quantity": 17,
+    "lineTotal": "76.50"
+  },
+  {
+    "id": "a4a40d7c-936d-48a2-a5d2-3a8e9acea3b7",
+    "orderId": "9a609c78-ec2a-4aa8-bf7a-f35e2405218e",
+    "productId": "3747fa7d-e0a6-43c2-999f-22f82b600a16",
+    "productNameSnapshot": "Rolled oats 1 kg",
+    "unitPriceSnapshot": "12.80",
+    "quantity": 6,
+    "lineTotal": "76.80"
+  },
+  {
+    "id": "5d05fcc6-9ac3-4f54-86c7-7c2254f8df77",
+    "orderId": "ce1b6f24-c3aa-4187-bb13-b52189d0a99a",
+    "productId": "440e360b-77bc-4c83-9ee3-5f51ecff6eef",
+    "productNameSnapshot": "Coconut milk 400 ml",
+    "unitPriceSnapshot": "4.50",
+    "quantity": 9,
+    "lineTotal": "40.50"
+  },
+  {
+    "id": "c6d6ac34-e90d-4e1a-9cd9-f72f8cf1a884",
+    "orderId": "ce1b6f24-c3aa-4187-bb13-b52189d0a99a",
+    "productId": "bebe73a0-2990-4b87-a995-aaec2997a8b9",
+    "productNameSnapshot": "Palm sugar 500 g",
+    "unitPriceSnapshot": "7.65",
+    "quantity": 16,
+    "lineTotal": "122.40"
+  },
+  {
+    "id": "ff7478e8-ea90-4fa4-8a0f-8017631f6e2b",
+    "orderId": "c62fe11f-8310-4476-9b8f-98c1f92bdef1",
+    "productId": "bebe73a0-2990-4b87-a995-aaec2997a8b9",
+    "productNameSnapshot": "Palm sugar 500 g",
+    "unitPriceSnapshot": "7.65",
+    "quantity": 12,
+    "lineTotal": "91.80"
+  },
+  {
+    "id": "d92e8a6f-ebcd-405e-bf05-2c58aaef8f11",
+    "orderId": "c62fe11f-8310-4476-9b8f-98c1f92bdef1",
+    "productId": "fef59e3e-6020-4076-bd47-1daa3c69662e",
+    "productNameSnapshot": "Sea salt 250 g",
+    "unitPriceSnapshot": "3.20",
+    "quantity": 19,
+    "lineTotal": "60.80"
+  },
+  {
+    "id": "117df334-01cf-48a4-9941-eab1da96d578",
+    "orderId": "c62fe11f-8310-4476-9b8f-98c1f92bdef1",
+    "productId": "08911642-2df9-483f-8a04-c75622b2a945",
+    "productNameSnapshot": "Black tea 100 bags",
+    "unitPriceSnapshot": "16.80",
+    "quantity": 7,
+    "lineTotal": "117.60"
+  },
+  {
+    "id": "bfe64d42-45c0-4dec-a9f3-adcd03de89ee",
+    "orderId": "7a10a25a-df0f-4045-b193-d57886c4ec09",
+    "productId": "fef59e3e-6020-4076-bd47-1daa3c69662e",
+    "productNameSnapshot": "Sea salt 250 g",
+    "unitPriceSnapshot": "3.20",
+    "quantity": 15,
+    "lineTotal": "48.00"
+  },
+  {
+    "id": "7c183504-60f4-408a-b287-9e9058aac301",
+    "orderId": "48a190a1-2c3b-4ff8-8f57-6b082de93793",
+    "productId": "08911642-2df9-483f-8a04-c75622b2a945",
+    "productNameSnapshot": "Black tea 100 bags",
+    "unitPriceSnapshot": "16.80",
+    "quantity": 18,
+    "lineTotal": "302.40"
+  },
+  {
+    "id": "f7ea9d7c-9b2a-4903-827c-3ee754065015",
+    "orderId": "48a190a1-2c3b-4ff8-8f57-6b082de93793",
+    "productId": "98fc4c35-9466-4c1e-8880-729c2a92d5cc",
+    "productNameSnapshot": "Ground coffee 500 g",
+    "unitPriceSnapshot": "34.90",
+    "quantity": 6,
+    "lineTotal": "209.40"
+  },
+  {
+    "id": "dda38ce6-d33b-441a-88ec-a97f81c7104d",
+    "orderId": "6bfc626f-d135-4ac9-85f9-60e91c679905",
+    "productId": "98fc4c35-9466-4c1e-8880-729c2a92d5cc",
+    "productNameSnapshot": "Ground coffee 500 g",
+    "unitPriceSnapshot": "34.90",
+    "quantity": 2,
+    "lineTotal": "69.80"
+  },
+  {
+    "id": "adc11ba3-e363-440f-a7bd-3ec8d9ea98bb",
+    "orderId": "6bfc626f-d135-4ac9-85f9-60e91c679905",
+    "productId": "5880a42c-6c33-47ef-b5fe-d34cd13242b1",
+    "productNameSnapshot": "Sunflower oil 1 L",
+    "unitPriceSnapshot": "11.25",
+    "quantity": 9,
+    "lineTotal": "101.25"
+  },
+  {
+    "id": "0962e20f-8d15-486e-84d0-39cf2a6b92bc",
+    "orderId": "6bfc626f-d135-4ac9-85f9-60e91c679905",
+    "productId": "f09579d9-20f1-44a6-a5bd-6ad69ced94c8",
+    "productNameSnapshot": "Jasmine rice 5 kg",
+    "unitPriceSnapshot": "25.90",
+    "quantity": 16,
+    "lineTotal": "414.40"
+  },
+  {
+    "id": "134eefec-4a2e-437d-8936-50829b851b35",
+    "orderId": "ec0a1bfe-f9c2-46ba-b1dd-48378c6f1a99",
+    "productId": "5880a42c-6c33-47ef-b5fe-d34cd13242b1",
+    "productNameSnapshot": "Sunflower oil 1 L",
+    "unitPriceSnapshot": "11.25",
+    "quantity": 5,
+    "lineTotal": "56.25"
+  },
+  {
+    "id": "37dbec79-06d3-4622-b7f2-6cf389ecfe89",
+    "orderId": "88f4e0ec-cc9e-453a-80ca-84124a119267",
+    "productId": "f09579d9-20f1-44a6-a5bd-6ad69ced94c8",
+    "productNameSnapshot": "Jasmine rice 5 kg",
+    "unitPriceSnapshot": "25.90",
+    "quantity": 8,
+    "lineTotal": "207.20"
+  },
+  {
+    "id": "d37b339d-d291-4943-8da9-bbdafd1a38db",
+    "orderId": "88f4e0ec-cc9e-453a-80ca-84124a119267",
+    "productId": "3747fa7d-e0a6-43c2-999f-22f82b600a16",
+    "productNameSnapshot": "Rolled oats 1 kg",
+    "unitPriceSnapshot": "12.80",
+    "quantity": 15,
+    "lineTotal": "192.00"
+  },
+  {
+    "id": "2021f5ba-3207-4ea5-a6a1-857313530a49",
+    "orderId": "7bd195f7-22a7-411a-b11f-a43d23e7dcef",
+    "productId": "3747fa7d-e0a6-43c2-999f-22f82b600a16",
+    "productNameSnapshot": "Rolled oats 1 kg",
+    "unitPriceSnapshot": "12.80",
+    "quantity": 11,
+    "lineTotal": "140.80"
+  },
+  {
+    "id": "7ef6d3f0-96c4-401b-b544-f3ebfb3e0f05",
+    "orderId": "7bd195f7-22a7-411a-b11f-a43d23e7dcef",
+    "productId": "440e360b-77bc-4c83-9ee3-5f51ecff6eef",
+    "productNameSnapshot": "Coconut milk 400 ml",
+    "unitPriceSnapshot": "4.50",
+    "quantity": 18,
+    "lineTotal": "81.00"
+  },
+  {
+    "id": "8ebbd36c-e641-4345-b79f-4aa3e62436a2",
+    "orderId": "7bd195f7-22a7-411a-b11f-a43d23e7dcef",
+    "productId": "bebe73a0-2990-4b87-a995-aaec2997a8b9",
+    "productNameSnapshot": "Palm sugar 500 g",
+    "unitPriceSnapshot": "7.65",
+    "quantity": 6,
+    "lineTotal": "45.90"
+  },
+  {
+    "id": "da01d662-7b5b-410c-8448-e643b46a6875",
+    "orderId": "26311a8d-693d-4ddb-95ed-b48f7281a5eb",
+    "productId": "440e360b-77bc-4c83-9ee3-5f51ecff6eef",
+    "productNameSnapshot": "Coconut milk 400 ml",
+    "unitPriceSnapshot": "4.50",
+    "quantity": 14,
+    "lineTotal": "63.00"
+  },
+  {
+    "id": "90bab450-689f-4029-a456-831399d09c7c",
+    "orderId": "4c9fbdc4-070b-4906-857a-673afd245e29",
+    "productId": "bebe73a0-2990-4b87-a995-aaec2997a8b9",
+    "productNameSnapshot": "Palm sugar 500 g",
+    "unitPriceSnapshot": "7.65",
+    "quantity": 17,
+    "lineTotal": "130.05"
+  },
+  {
+    "id": "fe73addf-5e5a-4ce8-8634-13c484cfc5cb",
+    "orderId": "4c9fbdc4-070b-4906-857a-673afd245e29",
+    "productId": "fef59e3e-6020-4076-bd47-1daa3c69662e",
+    "productNameSnapshot": "Sea salt 250 g",
+    "unitPriceSnapshot": "3.20",
+    "quantity": 5,
+    "lineTotal": "16.00"
+  },
+  {
+    "id": "f0e40127-435c-4fc9-9382-558c7a1ca81f",
+    "orderId": "c4e06b59-05d3-4dc4-a9bb-d84391be73f7",
+    "productId": "fef59e3e-6020-4076-bd47-1daa3c69662e",
+    "productNameSnapshot": "Sea salt 250 g",
+    "unitPriceSnapshot": "3.20",
+    "quantity": 20,
+    "lineTotal": "64.00"
+  },
+  {
+    "id": "eae6b104-38aa-41ab-bb29-db59b502ef45",
+    "orderId": "c4e06b59-05d3-4dc4-a9bb-d84391be73f7",
+    "productId": "08911642-2df9-483f-8a04-c75622b2a945",
+    "productNameSnapshot": "Black tea 100 bags",
+    "unitPriceSnapshot": "16.80",
+    "quantity": 8,
+    "lineTotal": "134.40"
+  },
+  {
+    "id": "ecc814e9-7864-4889-8e83-f00696fee9d9",
+    "orderId": "c4e06b59-05d3-4dc4-a9bb-d84391be73f7",
+    "productId": "98fc4c35-9466-4c1e-8880-729c2a92d5cc",
+    "productNameSnapshot": "Ground coffee 500 g",
+    "unitPriceSnapshot": "34.90",
+    "quantity": 15,
+    "lineTotal": "523.50"
+  }
+]

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { Suspense, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ClipboardList, LogOut, Plus } from "lucide-react";
@@ -22,7 +22,9 @@ const navigation = {
 export default function WorkspaceLayout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-dvh md:flex">
-      <WorkspaceSidebar />
+      <Suspense fallback={null}>
+        <WorkspaceSidebar />
+      </Suspense>
       <main className="min-w-0 flex-1 p-5 md:p-10">{children}</main>
     </div>
   );

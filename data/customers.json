@@ -1,0 +1,17 @@
+[
+  {
+    "id": "c9d7eca3-294c-460b-9f19-97dc2b559b4b",
+    "accountId": "fern",
+    "name": "Fern & Finch Retail"
+  },
+  {
+    "id": "3ee9b4af-7fd4-4f54-ae74-7ae9f31bf062",
+    "accountId": "cove",
+    "name": "Copper Cove Grocers"
+  },
+  {
+    "id": "dea41b3c-e96e-4efa-ae09-88048540e35e",
+    "accountId": "larch",
+    "name": "Larch Lane Market"
+  }
+]
