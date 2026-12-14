@@ -17,18 +17,18 @@ export function missing() {
 
 export async function authorized(
   request: Request,
-  access: "customer" | "both",
+  access: "customer" | "supplier" | "both",
   handle: (identity: Identity) => Promise<Response>,
 ) {
   try {
-    if (request.method === "POST") {
+    if (request.method === "POST" || request.method === "PATCH") {
       const denied = requireSameOrigin(request);
       if (denied) return denied;
     }
     const identity = await requireAuthentication(request);
     if (identity instanceof Response) return identity;
-    if (access === "customer") {
-      const result = requireRole(identity, "CUSTOMER");
+    if (access !== "both") {
+      const result = requireRole(identity, access === "customer" ? "CUSTOMER" : "SUPPLIER");
       if (result instanceof Response) return result;
     }
     return await handle(identity);
