@@ -6,8 +6,8 @@ import { usePathname } from "next/navigation";
 import { ClipboardList, LogOut, Plus } from "lucide-react";
 import { Brand } from "@/components/brand";
 import { Button } from "@/components/ui/button";
-import { homeRoutes, roleNames } from "@/lib/mock-accounts";
-import { setAccount, useMockAccount } from "@/lib/mock-session";
+import { homeRoutes, roleNames } from "@/lib/navigation";
+import { useSession } from "@/components/session";
 
 const navigation = {
   CUSTOMER: [
@@ -32,7 +32,8 @@ export default function WorkspaceLayout({ children }: { children: ReactNode }) {
 
 function WorkspaceSidebar() {
   const pathname = usePathname();
-  const account = useMockAccount();
+  const { account, logout } = useSession();
+  const [pending, setPending] = useState(false);
   const [failed, setFailed] = useState(false);
 
   if (!account) return null;
@@ -56,13 +57,19 @@ function WorkspaceSidebar() {
       </nav>
       <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-sidebar-border pt-4 md:flex-col md:items-start">
         <div className="text-sm">
-          <p className="font-semibold">{account.name}</p>
+          <p className="font-semibold">{account.companyName}</p>
           <p className="text-sidebar-foreground/80">{roleNames[account.role]}</p>
         </div>
-        <Button variant="outline" className="h-11 text-foreground md:w-full" onClick={() => setFailed(!setAccount(null))}>
+        <Button variant="outline" className="h-11 text-foreground md:w-full" disabled={pending} onClick={async () => {
+          setPending(true);
+          setFailed(false);
+          try { await logout(); }
+          catch { setFailed(true); }
+          finally { setPending(false); }
+        }}>
           <LogOut aria-hidden /> Sign out
         </Button>
-        {failed && <p role="alert">Unable to clear the demo session. Check browser storage settings.</p>}
+        {failed && <p role="alert">Unable to sign out. Please retry.</p>}
       </div>
     </aside>
   );

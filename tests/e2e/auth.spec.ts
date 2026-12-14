@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 
 const customers = ["Fern & Finch Retail", "Copper Cove Grocers", "Larch Lane Market"];
 const customer = customers[1];

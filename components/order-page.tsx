@@ -3,14 +3,15 @@
 import { ArrowLeft, Check, CircleCheck, CircleX, ClipboardList, PackageCheck, Route, Truck, X } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { Suspense, useReducer } from "react";
+import { Suspense, useState } from "react";
 import type { OrderStatus, Role } from "@/contracts/domain";
-import { homeRoutes, roleNames } from "@/lib/mock-accounts";
-import { orderDetails, type OrderDetails } from "@/lib/mock-orders";
-import { useMockAccount } from "@/lib/mock-session";
+import { homeRoutes, roleNames } from "@/lib/navigation";
+import type { OrderDetails } from "@/contracts/order-detail";
+import { ApiError } from "./session";
+import { json, useResource } from "@/lib/use-resource";
 import { money, timestamp } from "@/lib/order-format";
-import { MockSessionGuard } from "./mock-session-guard";
-import { buttonVariants } from "./ui/button";
+import { SessionGuard } from "./session-guard";
+import { Button, buttonVariants } from "./ui/button";
 import { OrderStatusBadge } from "./order-status-badge";
 import styles from "./order-timeline.module.css";
 import { OrderActions } from "./order-actions";
@@ -115,15 +116,25 @@ function Purchase({ order }: { order: OrderDetails }) {
 export function OrderPage({ role }: { role: Role }) {
   return (
     <Suspense fallback={<p>Loading order…</p>}>
-      <MockSessionGuard role={role}><Tracking role={role} /></MockSessionGuard>
+      <SessionGuard role={role}><Tracking role={role} /></SessionGuard>
     </Suspense>
   );
 }
 
 function Tracking({ role }: { role: Role }) {
   const { orderId } = useParams<{ orderId: string }>();
-  const [, refresh] = useReducer(value => value + 1, 0);
-  const order = orderDetails(useMockAccount(), orderId);
+  return <Detail key={orderId} role={role} orderId={orderId} />;
+}
+
+function Detail({ role, orderId }: { role: Role; orderId: string }) {
+  const [notice, setNotice] = useState("");
+  const { data: order, error, retry, replace } = useResource(
+    "/api/orders/" + encodeURIComponent(orderId), json<OrderDetails>,
+  );
+  if (!order && !error) return <p role="status">{notice} Loading order…</p>;
+  if (error && !(error instanceof ApiError && [400, 404].includes(error.status))) {
+    return <p role="alert">{notice} Unable to load order. <Button onClick={retry}>Retry</Button></p>;
+  }
   return (
     <div className="space-y-5 wrap-anywhere">
       <div className="flex flex-wrap items-center gap-3">
@@ -132,8 +143,14 @@ function Tracking({ role }: { role: Role }) {
       </div>
       {order && <>
         <p className="text-sm">Placed <time dateTime={order.createdAt}>{timestamp(order.createdAt)}</time></p>
-        {order.unavailable ? <p role="alert">Saved changes unavailable. Showing original data. Check browser storage and refresh.</p>
-          : <OrderActions key={order.id} role={role} order={order} refresh={refresh} />}
+        {notice && <p role="alert">{notice}</p>}
+        <OrderActions key={order.id} role={role} order={order} onChange={updated => {
+          setNotice("");
+          replace(updated);
+        }} onConflict={() => {
+          setNotice("This order has changed. Review the latest status before continuing.");
+          retry();
+        }} />
         <Logistics status={order.status} />
         <Purchase order={order} />
         <History history={order.history} />

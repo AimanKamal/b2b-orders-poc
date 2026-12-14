@@ -4,33 +4,41 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
-import { MockSessionGuard } from "@/components/mock-session-guard";
+import { SessionGuard } from "@/components/session-guard";
 import { Button, buttonVariants } from "@/components/ui/button";
-import products from "@/data/products.json";
-import { useMockAccount } from "@/lib/mock-session";
-import { createPurchase } from "@/lib/mock-order-storage";
+import { purchaseOrderSchema } from "@/contracts/order-creation";
+import { ApiError, useSession } from "@/components/session";
+import { json, useResource } from "@/lib/use-resource";
 import { money } from "@/lib/order-format";
-import { customerFor, priceItems, savedAddresses } from "@/lib/order-creation";
+import { priceItems, type Product } from "@/lib/order-creation";
 
 const card = "min-w-0 space-y-4 rounded-xl border bg-card p-4 sm:p-5";
 const field = "mt-1 block h-10 w-full min-w-0 rounded-lg border border-input bg-card px-3";
 const warning = "text-sm text-destructive";
-type Line = { product: typeof products[number]; quantity: string };
+type Line = { product: Product; quantity: string };
+
+type Address = { id: string; address: string; isPrimary: boolean };
 
 export default function NewOrderPage() {
-  const account = useMockAccount();
-  return (
-    <MockSessionGuard role="CUSTOMER">
-      <OrderForm key={account?.id} />
-    </MockSessionGuard>
-  );
+  return <SessionGuard role="CUSTOMER"><Catalogue /></SessionGuard>;
 }
 
-function OrderForm() {
+function Catalogue() {
+  const products = useResource("/api/products", json<Product[]>);
+  const addresses = useResource("/api/shipping-addresses", json<Address[]>);
+  if (products.error || addresses.error) return (
+    <p role="alert">Unable to load products or addresses. <Button onClick={() => {
+      products.retry();
+      addresses.retry();
+    }}>Retry</Button></p>
+  );
+  if (!products.data || !addresses.data) return <p role="status">Loading order form…</p>;
+  return <OrderForm products={products.data} addresses={addresses.data} />;
+}
+
+function OrderForm({ products, addresses }: { products: Product[]; addresses: Address[] }) {
   const router = useRouter();
-  const account = useMockAccount();
-  const customer = customerFor(account);
-  const addresses = customer ? savedAddresses(customer.id) : [];
+  const { account, request } = useSession();
   const [addressId, setAddressId] = useState(() => addresses.find((a) => a.isPrimary)?.id ?? "");
   const [search, setSearch] = useState("");
   const [lines, setLines] = useState<Line[]>([]);
@@ -46,21 +54,31 @@ function OrderForm() {
   const items = lines.map(({ product, quantity }) => ({
     productId: product.id, quantity: /^\d+$/.test(quantity) ? Number(quantity) : 0,
   }));
-  const priced = priceItems(items);
+  const priced = priceItems(products, items);
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!account || submitted.current) return;
-    let number;
-    try {
-      number = createPurchase(account, { shippingAddressId: addressId, items });
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Order not saved. Please retry.");
-      return;
-    }
+    if (submitted.current) return;
+    const input = purchaseOrderSchema.safeParse({ shippingAddressId: addressId, items });
+    if (!input.success) return setError(input.error.issues[0].message);
+    if (!priced.valid) return setError("Reduce the total quantity to a safe whole number.");
     submitted.current = true;
     setSaving(true);
-    router.replace(`/customer/orders/${number}`);
+    setError("");
+    try {
+      const response = await request("/api/orders", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(input.data),
+      });
+      const order = await response.json();
+      router.replace(`/customer/orders/${order.orderNumber}`);
+    } catch (cause) {
+      submitted.current = false;
+      setSaving(false);
+      setError(cause instanceof ApiError && [400, 404].includes(cause.status)
+        ? "Check your selected products, quantities and shipping address."
+        : "Could not confirm submission. Check My Orders before submitting again.");
+    }
   }
 
   return (
@@ -73,7 +91,7 @@ function OrderForm() {
         className="grid items-start gap-4 text-sm xl:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0 space-y-4">
           <section className={card}>
-            <h2 className="text-lg font-semibold">{customer?.name}</h2>
+            <h2 className="text-lg font-semibold">{account?.companyName}</h2>
             <fieldset className="min-w-0 space-y-2">
               <legend className="mb-2 font-medium">Shipping address</legend>
               {!addresses.length && <p className={warning}>No saved shipping addresses available. Contact your supplier.</p>}

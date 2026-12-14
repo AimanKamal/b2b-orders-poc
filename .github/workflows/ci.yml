@@ -35,6 +35,14 @@ jobs:
     env:
       DATABASE_URL: postgresql://ci:ci_only@127.0.0.1:5432/b2b_orders_ci
       TEST_DATABASE_URL: postgresql://ci:ci_only@127.0.0.1:5432/b2b_orders_auth_test
+      E2E_DATABASE_URL: postgresql://ci:ci_only@127.0.0.1:5432/b2b_orders_e2e_test
+      DEMO_ACCOUNTS: >-
+        [
+          {"accountId":"fern","companyName":"Fern & Finch Retail","role":"CUSTOMER"},
+          {"accountId":"cove","companyName":"Copper Cove Grocers","role":"CUSTOMER"},
+          {"accountId":"larch","companyName":"Larch Lane Market","role":"CUSTOMER"},
+          {"accountId":"harbor","companyName":"Blue Harbor Wholesale","role":"SUPPLIER"}
+        ]
       APP_ORIGIN: http://localhost:3100
 
     steps:
@@ -63,6 +71,9 @@ jobs:
 
       - name: Create dedicated integration database
         run: docker exec "${{ job.services.postgres.id }}" createdb -U ci b2b_orders_auth_test
+
+      - name: Create dedicated Playwright database
+        run: docker exec "${{ job.services.postgres.id }}" createdb -U ci b2b_orders_e2e_test
 
       - name: Migrate and seed application database
         run: |

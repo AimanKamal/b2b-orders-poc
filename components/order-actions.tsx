@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import type { OrderStatus, Role } from "@/contracts/domain";
-import type { OrderDetails } from "@/lib/mock-orders";
-import { updateOrderStatus } from "@/lib/mock-order-storage";
+import type { OrderDetails } from "@/contracts/order-detail";
+import { ApiError, useSession } from "./session";
 import { invoiceEligible, nextStatuses } from "@/lib/order-lifecycle";
 import { Button } from "./ui/button";
 
@@ -13,22 +13,31 @@ const labels: Partial<Record<OrderStatus, string>> = {
   DELIVERED: "Mark as Delivered",
 };
 
-type Props = { role: Role; order: OrderDetails; refresh: () => void };
+type Props = { role: Role; order: OrderDetails; onChange: (order: OrderDetails) => void; onConflict: () => void };
 
-export function OrderActions({ role, order, refresh }: Props) {
+export function OrderActions({ role, order, onChange, onConflict }: Props) {
+  const { request } = useSession();
   const dialog = useRef<HTMLDialogElement>(null);
   const [choice, setChoice] = useState<OrderStatus>();
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  function change(status: OrderStatus) {
+  async function change(status: OrderStatus) {
+    if (loading) return;
+    setLoading(true);
     dialog.current?.close();
     setError("");
     try {
-      updateOrderStatus(order.orderNumber, { status });
-      refresh();
+      const response = await request(`/api/orders/${order.id}/status`, {
+        method: "PATCH", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status }),
+      });
+      onChange(await response.json());
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Refresh and try again.");
+      if (cause instanceof ApiError && cause.status === 409) onConflict();
+      else setError("Unable to confirm this change. Refresh to check the latest status.");
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -36,10 +45,18 @@ export function OrderActions({ role, order, refresh }: Props) {
     setLoading(true);
     setError("");
     try {
-      const { downloadInvoice } = await import("./invoice");
-      await downloadInvoice(order.orderNumber);
+      const response = await request(`/api/orders/${order.id}/invoice`);
+      const filename = response.headers.get("Content-Disposition")?.match(/filename="([^"]+)"/)?.[1];
+      if (!filename || response.headers.get("Content-Type") !== "application/pdf") throw new Error();
+      const link = document.createElement("a");
+      const url = URL.createObjectURL(await response.blob());
+      link.href = url;
+      link.download = filename;
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 30000);
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Could not generate invoice. Try again.");
+      if (cause instanceof ApiError && cause.status === 409) onConflict();
+      else setError("Could not download invoice. Try again.");
     } finally {
       setLoading(false);
     }
@@ -55,7 +72,7 @@ export function OrderActions({ role, order, refresh }: Props) {
           {loading ? "Generating PDF…" : "Download Invoice"}
         </Button>
       ) : actions.map(status => (
-        <Button key={status} size="lg" variant={status === "REJECTED" ? "destructive" : "default"}
+        <Button disabled={loading} key={status} size="lg" variant={status === "REJECTED" ? "destructive" : "default"}
           onClick={() => {
             if (status === "ACCEPTED" || status === "REJECTED") {
               setChoice(status);
@@ -69,7 +86,7 @@ export function OrderActions({ role, order, refresh }: Props) {
         <p className="my-4 text-sm">This decision cannot be undone.</p>
         <div className="flex flex-wrap justify-end gap-2">
           <Button variant="outline" onClick={() => dialog.current?.close()}>Cancel</Button>
-          {choice && <Button variant={choice === "REJECTED" ? "destructive" : "default"}
+          {choice && <Button disabled={loading} variant={choice === "REJECTED" ? "destructive" : "default"}
             onClick={() => change(choice)}>{labels[choice]}</Button>}
         </div>
       </dialog>

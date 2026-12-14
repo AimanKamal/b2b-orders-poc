@@ -18,7 +18,11 @@ export async function generateOrderInvoice(
   if (!invoiceEligible(order.status)) return "conflict";
 
   const metadata = invoiceMetadata(order.orderNumber, order.history);
-  const document = invoiceDocument({ order, ...metadata });
+  const { db } = await import("@/server/db/client");
+  const supplier = await db.supplier.findUniqueOrThrow({
+    where: { id: order.supplierId }, select: { name: true },
+  });
+  const document = invoiceDocument({ order, supplierName: supplier.name, ...metadata });
   const buffer = await invoiceRenderer.renderToBuffer(document);
   return { filename: metadata.invoiceNumber + ".pdf", bytes: new Uint8Array(buffer) };
 }

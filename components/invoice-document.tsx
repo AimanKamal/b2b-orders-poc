@@ -1,5 +1,5 @@
 import { Document, Page, Text, View } from "@react-pdf/renderer";
-import supplier from "@/data/supplier.json";
+import "server-only";
 import { money } from "@/lib/order-format";
 import type { invoiceMetadata } from "@/lib/invoice-metadata";
 
@@ -31,15 +31,15 @@ function Row({ cells, header = false }: { cells: string[]; header?: boolean }) {
   );
 }
 
-export function invoiceDocument({ order, invoiceNumber: invoice, issueDate }:
-  { order: InvoiceOrder } & ReturnType<typeof invoiceMetadata>) {
+export function invoiceDocument({ order, supplierName, invoiceNumber: invoice, issueDate }:
+  { order: InvoiceOrder; supplierName: string } & ReturnType<typeof invoiceMetadata>) {
   return (
     <Document title={invoice}>
       <Page size="A4" style={{ padding: 42, fontSize: 10, color: "#142a40", lineHeight: 1.5 }}>
         <View style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: 22 }}>
           <View style={{ width: "53%" }}>
             <Text style={{ fontSize: 26, lineHeight: 1.25, marginBottom: 6, fontFamily: "Helvetica-Bold", color: "#006b64" }}>Invoice</Text>
-            <Text style={{ fontSize: 11, lineHeight: 1.4 }}>{supplier.name}</Text>
+            <Text style={{ fontSize: 11, lineHeight: 1.4 }}>{supplierName}</Text>
           </View>
           <View style={{ width: "47%", textAlign: "right" }}>
             <Text style={{ fontFamily: "Helvetica-Bold" }}>{invoice}</Text>
