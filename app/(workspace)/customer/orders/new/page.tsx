@@ -1,10 +1,163 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useRef, useState, type FormEvent } from "react";
 import { MockSessionGuard } from "@/components/mock-session-guard";
+import { Button } from "@/components/ui/button";
+import products from "@/data/products.json";
+import { useMockAccount } from "@/lib/mock-session";
+import { createPurchase } from "@/lib/mock-order-storage";
+import { customerFor, priceItems, savedAddresses } from "@/lib/order-creation";
+
+const card = "min-w-0 space-y-4 rounded-xl border bg-card p-4 sm:p-5";
+const field = "mt-1 block h-10 w-full min-w-0 rounded-lg border border-input bg-card px-3";
+const warning = "text-sm text-destructive";
+type Line = { product: typeof products[number]; quantity: string };
 
 export default function NewOrderPage() {
+  const account = useMockAccount();
   return (
     <MockSessionGuard role="CUSTOMER">
-      <h1 className="text-2xl font-semibold">New Order</h1>
-      <p className="mt-2 text-muted-foreground">The order form will appear here.</p>
+      <OrderForm key={account?.id} />
     </MockSessionGuard>
+  );
+}
+
+function OrderForm() {
+  const router = useRouter();
+  const account = useMockAccount();
+  const customer = customerFor(account);
+  const addresses = customer ? savedAddresses(customer.id) : [];
+  const [addressId, setAddressId] = useState(() => addresses.find((a) => a.isPrimary)?.id ?? "");
+  const [search, setSearch] = useState("");
+  const [lines, setLines] = useState<Line[]>([]);
+  const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
+  const submitted = useRef(false);
+
+  const query = search.trim().toLowerCase();
+  const available = products.filter((product) =>
+    !lines.some((line) => line.product.id === product.id) &&
+    (product.name.toLowerCase().includes(query) || product.id.includes(query))
+  );
+  const items = lines.map(({ product, quantity }) => ({
+    productId: product.id, quantity: /^\d+$/.test(quantity) ? Number(quantity) : 0,
+  }));
+  const priced = priceItems(items);
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!account || submitted.current) return;
+    let number;
+    try {
+      number = createPurchase(account, { shippingAddressId: addressId, items });
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Order not saved. Please retry.");
+      return;
+    }
+    submitted.current = true;
+    setSaving(true);
+    router.replace(`/customer/orders/${number}`);
+  }
+
+  return (
+    <div className="space-y-4">
+      <Link className="text-sm text-primary underline" href="/customer/orders">Back to My Orders</Link>
+      <h1 className="text-2xl font-semibold">New Order</h1>
+      <form noValidate onSubmit={submit} onChange={() => setError("")}
+        className="grid items-start gap-4 text-sm xl:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="min-w-0 space-y-4">
+          <section className={card}>
+            <h2 className="text-lg font-semibold">{customer?.name}</h2>
+            <fieldset className="min-w-0 space-y-2">
+              <legend className="mb-2 font-medium">Shipping address</legend>
+              {!addresses.length && <p className={warning}>No saved shipping addresses available. Contact your supplier.</p>}
+              {addresses.map((address) => (
+                <label key={address.id} className="flex cursor-pointer items-start gap-3 rounded-lg border p-3 has-checked:border-primary has-checked:bg-primary/5">
+                  <input type="radio" name="address" required className="mt-1 accent-primary"
+                    checked={address.id === addressId} value={address.id}
+                    onChange={() => setAddressId(address.id)} />
+                  <span>{address.address}{address.isPrimary && <strong className="block text-primary">Primary</strong>}</span>
+                </label>
+              ))}
+            </fieldset>
+          </section>
+          <section className={card}>
+            <h2 className="text-lg font-semibold">Products</h2>
+            <label className="block">Search products
+              <input type="search" className={field} value={search} placeholder="Name or product ID"
+                onKeyDown={(event) => { if (event.key === "Enter") event.preventDefault(); }}
+                onChange={(event) => setSearch(event.target.value)} />
+            </label>
+            <ul className="max-h-52 divide-y overflow-y-auto">
+              {!available.length && <li>No more matching products available.</li>}
+              {available.map((product) => (
+                <li key={product.id} className="flex items-center justify-between gap-2 py-2 pr-1">
+                  <div>
+                    <p className="font-medium">{product.name}</p>
+                    <p className="text-muted-foreground">MYR {product.unitPrice} · <span title={product.id}>{product.id.slice(0, 8)}</span></p>
+                  </div>
+                  <Button type="button" variant="outline" aria-label={`Add ${product.name}`}
+                    onClick={() => {
+                      setError("");
+                      setLines([...lines, { product, quantity: "1" }]);
+                    }}>Add</Button>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section className={card}>
+            <h2 className="text-lg font-semibold">Order items</h2>
+            {!lines.length && <p className="text-muted-foreground">Add products above to review quantities and totals.</p>}
+            {lines.map(({ product, quantity }, index) => {
+              const line = priced.lines[index];
+              return (
+                <div key={product.id} className="space-y-2 border-t pt-3">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <p className="font-medium">{product.name}</p>
+                      <p>MYR {product.unitPrice} each</p>
+                    </div>
+                    <label>Quantity
+                      <input className={field + " max-w-28"} inputMode="numeric" required
+                        aria-label={`Quantity for ${product.name}`} aria-invalid={!line}
+                        aria-describedby={!line ? product.id : undefined} value={quantity}
+                        onChange={(event) => setLines(lines.map((entry, i) =>
+                          i === index ? { product, quantity: event.target.value } : entry
+                        ))} />
+                    </label>
+                    <div className="min-w-0 wrap-anywhere">Line total
+                      <p className="font-semibold">{line ? `MYR ${line.lineTotal}` : "—"}</p>
+                    </div>
+                    <Button type="button" variant="ghost" aria-label={`Remove ${product.name}`}
+                      onClick={() => {
+                        setLines(lines.filter((entry) => entry.product.id !== product.id));
+                        setError("");
+                      }}>Remove</Button>
+                  </div>
+                  {!line && <p id={product.id} className={warning}>Enter a whole number greater than zero.</p>}
+                </div>
+              );
+            })}
+          </section>
+        </div>
+        <section className={card + " xl:sticky xl:top-6"}>
+          <h2 className="text-lg font-semibold">Order summary</h2>
+          <dl aria-live="polite" className="space-y-3 tabular-nums">
+            <div className="flex justify-between"><dt>Unique products</dt><dd>{lines.length}</dd></div>
+            <div className="flex justify-between"><dt>Total quantity</dt><dd>{priced.valid ? priced.count : "—"}</dd></div>
+            <div className="flex flex-wrap justify-between gap-2 border-t pt-3 text-base font-semibold">
+              <dt>Grand total</dt><dd>{priced.valid ? `MYR ${priced.totalAmount}` : "—"}</dd>
+            </div>
+          </dl>
+          <p className="text-muted-foreground">Your supplier will review this purchase order for approval.</p>
+          {error && <p role="alert" className={warning}>{error}</p>}
+          <Button type="submit" className="h-11 w-full" disabled={saving || !addresses.length}>
+            {saving ? "Submitting…" : "Submit Purchase Order"}
+          </Button>
+        </section>
+      </form>
+    </div>
   );
 }
