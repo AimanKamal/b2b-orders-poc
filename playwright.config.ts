@@ -1,10 +1,14 @@
+import { randomBytes } from "node:crypto";
 import { defineConfig } from "@playwright/test";
+import { databaseURL } from "./playwright/database";
 
 const baseURL = "http://localhost:3100";
 const root = "build/.playwright";
 const sources = ["app", "components", "contracts", "data", "lib", "public", "server", "generated"];
 
 export default defineConfig({
+  workers: 1,
+  globalSetup: "./playwright/setup.ts",
   testDir: "./tests/e2e",
   testMatch: "**/*.spec.ts",
   reporter: [["list"], ["html", { open: "never" }]],
@@ -22,6 +26,11 @@ export default defineConfig({
       `cp -R ${sources.join(" ")} tsconfig.json playwright/server/next.config.ts ${root}/`,
       `npm run dev -- ${root} --hostname localhost --port 3100`,
     ].join(" && "),
+    env: {
+      DATABASE_URL: databaseURL,
+      APP_ORIGIN: baseURL,
+      SESSION_SECRET: randomBytes(32).toString("hex"),
+    },
     url: baseURL,
     reuseExistingServer: false,
     gracefulShutdown: { signal: "SIGTERM", timeout: 5000 },
