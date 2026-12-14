@@ -5,7 +5,7 @@ export function money(amount: string) {
   return `MYR ${integer.format(BigInt(whole))}.${fraction.padEnd(2, "0")}`;
 }
 
-// Tracking renders only after MockSessionGuard hydrates. Use the browser's
+// Tracking renders after session restoration. Use the browser's
 // default IANA zone for both the calendar date and clock time.
 const viewerTime = new Intl.DateTimeFormat("en-GB", {
   year: "numeric", month: "short", day: "2-digit",

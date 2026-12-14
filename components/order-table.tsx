@@ -12,10 +12,11 @@ type Props = {
   columns: { customerName: boolean };
   actionLabel: string;
   detailsHref: (row: OrderRow) => string;
+  onNavigate: () => void;
   onPageChange: (page: number) => void;
 };
 
-export function OrderTable({ result, columns, actionLabel, detailsHref, onPageChange }: Props) {
+export function OrderTable({ result, columns, actionLabel, detailsHref, onNavigate, onPageChange }: Props) {
   const { rows, page, totalPages, total } = result;
   return (
     <div className="space-y-3 text-sm">
@@ -47,7 +48,7 @@ export function OrderTable({ result, columns, actionLabel, detailsHref, onPageCh
                   <td className="text-right">{money(row.totalAmount)}</td>
                   <td><OrderStatusBadge status={row.status} /></td>
                   <td>
-                    <Link className={buttonVariants({ variant: "outline", size: "sm" })} href={detailsHref(row)}>
+                    <Link onNavigate={onNavigate} className={buttonVariants({ variant: "outline", size: "sm" })} href={detailsHref(row)}>
                       {actionLabel}<span className="sr-only"> for {row.orderNumber}</span><ArrowRight aria-hidden />
                     </Link>
                   </td>

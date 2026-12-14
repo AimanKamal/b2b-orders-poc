@@ -1,4 +1,5 @@
 import { randomBytes } from "node:crypto";
+import { config } from "dotenv";
 import { defineConfig } from "@playwright/test";
 import { databaseURL } from "./playwright/database";
 
@@ -27,6 +28,9 @@ export default defineConfig({
       `npm run dev -- ${root} --hostname localhost --port 3100`,
     ].join(" && "),
     env: {
+      DEMO_ACCOUNTS: process.env.DEMO_ACCOUNTS ?? config({
+        path: ".env", processEnv: {}, quiet: true,
+      }).parsed?.DEMO_ACCOUNTS ?? "",
       DATABASE_URL: databaseURL,
       APP_ORIGIN: baseURL,
       SESSION_SECRET: randomBytes(32).toString("hex"),

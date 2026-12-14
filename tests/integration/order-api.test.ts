@@ -192,7 +192,26 @@ async function page(query: string, expected: RecordWithLines[], user = "harbor",
 }
 
 test("ORD-BI06 customer listing", async () => {
-  await page("", own, "fern");
+  const first = await page("", own, "fern");
+  const fernPages = [first];
+  for (const n of [2, 3, 4]) fernPages.push(await page("page=" + n, own, "fern", n));
+  expect(fernPages.map(rows => rows.length)).toEqual([10, 10, 10, 8]);
+  const byId = new Map(seed.map(order => [order.id, order]));
+  const fern = fernPages.flat().map(id => byId.get(id)!);
+  expect(fern.map(order => order.orderNumber).sort()).toEqual(own.map(order => order.orderNumber).sort());
+  expect(fern.slice(30).map(order => order.orderNumber)).toEqual([
+    "PO-2026-0009", "PO-2026-0008", "PO-2026-0007", "PO-2026-0005",
+    "PO-2026-0004", "PO-2026-0003", "PO-2026-0002", "PO-2026-0001",
+  ]);
+  const coveId = customers.find(c => c.accountId === "cove")!.id;
+  const cove = await page("", seed.filter(o => o.customerId === coveId), "cove");
+  expect(fern.map(o => o.customerNameSnapshot)).toEqual(Array(38).fill("Fern & Finch Retail"));
+  expect(cove.map(id => byId.get(id)!.customerNameSnapshot)).toEqual(Array(7).fill("Copper Cove Grocers"));
+  expect(new Set([...fernPages.flat(), ...cove].map(id => byId.get(id)!.orderNumber)).size).toBe(45);
+  expect(await page("", [], "larch")).toEqual([]);
+
+  const pendingOrders = await page("status=" + pending, own.filter(o => o.status === pending), "fern");
+  expect(pendingOrders.map(id => byId.get(id)!.status)).toEqual(Array(6).fill(pending));
   const number = own[0].orderNumber;
   const prefix = number.slice(0, -1);
   await page("q=" + prefix.toLowerCase(), own.filter(o => o.orderNumber.startsWith(prefix)), "fern");
@@ -234,6 +253,8 @@ async function copyOrder(source: RecordWithLines, suffix: number, date: string, 
 }
 
 test("ORD-BI08 combined filters and Malaysian midnight", async () => {
+  await page("q=003&status=ACCEPTED&start=2026-10-06&end=2026-11-20",
+    [own.find(o => o.orderNumber === "PO-2026-0033" && o.status === "ACCEPTED")!], "fern");
   const source = own.find(o => o.status === pending)!;
   await copyOrder(source, 9001, "2026-12-13T15:59:59.999Z");
   const first = await copyOrder(source, 9002, "2026-12-13T16:00:00Z");
@@ -248,6 +269,7 @@ test("ORD-BI08 combined filters and Malaysian midnight", async () => {
 });
 
 test("ORD-BI09 stable pagination and clamping", async () => {
+  await page("page=99", own, "fern", 4);
   const tied = assigned[8].createdAt.toISOString();
   await copyOrder(own[0], 9006, tied);
   await copyOrder(own[0], 9007, tied);
@@ -304,5 +326,37 @@ test("ORD-BI12 history failure rolls back preceding writes", async () => {
       db.$executeRawUnsafe("DROP FUNCTION ord_bi12_fail()"),
       db.$executeRawUnsafe("DROP SEQUENCE ord_bi12_marker"),
     ]);
+  }
+});
+
+test("ORD-BI13 exact public order-number retrieval for both parties", async () => {
+  const first = own.find(order => order.orderNumber === "PO-2026-0001")!;
+  const longer = await copyOrder(first, 12345, "2030-01-02T00:00:00Z");
+  const shorter = await copyOrder(first, 1234, "2030-01-01T00:00:00Z");
+  for (const order of [first, shorter, longer]) {
+    for (const user of ["fern", "harbor"]) {
+      checkDetail(await json(await read(order.orderNumber, user)), order);
+    }
+  }
+  const cove = seed.find(order => order.orderNumber === "PO-2026-0006")!;
+  checkDetail(await json(await read(cove.orderNumber, "cove")), cove);
+});
+
+test("ORD-BI14 public-number isolation and malformed identifiers", async () => {
+  for (const invalid of ["PO-2026-045", "PO-26-0045", "PO-2026-004X", "PO-2026-0045-extra", "po-2026-0045"]) {
+    expect((await read(invalid)).status).toBe(400);
+  }
+  const order = await copyOrder(own[0], 56789, "2030-01-01T00:00:00Z");
+  const second = await db.supplier.create({ data: { accountId: crypto.randomUUID(), name: "Temporary supplier" } });
+  try {
+    await db.order.update({ where: { id: order.id }, data: { supplierId: second.id } });
+    const missing = await json(await read("PO-2026-9999"), 404);
+    expect(missing).toEqual({ error: "Not found" });
+    expect(await json(await read("PO-2026-0006"), 404)).toEqual(missing);
+    expect(await json(await read(order.orderNumber, "harbor"), 404)).toEqual(missing);
+    expect(await json(await read("PO-2030-5678"), 404)).toEqual(missing);
+  } finally {
+    await db.order.update({ where: { id: order.id }, data: { supplierId: order.supplierId } });
+    await db.supplier.delete({ where: { id: second.id } });
   }
 });

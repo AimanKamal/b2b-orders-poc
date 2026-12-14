@@ -2,27 +2,27 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useCallback, useLayoutEffect, useRef, useState } from "react";
-import { MockSessionGuard } from "@/components/mock-session-guard";
+import { type Ref, Suspense, useCallback, useImperativeHandle, useLayoutEffect, useRef, useState } from "react";
+import { SessionGuard } from "@/components/session-guard";
 import { OrderTable } from "@/components/order-table";
 import { statusLabel } from "@/components/order-status-badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { orderStatusSchema } from "@/contracts/domain";
 import type { Role } from "@/contracts/domain";
-import { homeRoutes } from "@/lib/mock-accounts";
-import { workspaceOrders } from "@/lib/mock-orders";
-import { useMockAccount } from "@/lib/mock-session";
-import { listOrders, readQuery } from "@/lib/order-list";
+import { homeRoutes } from "@/lib/navigation";
+import type { OrderPage } from "@/contracts/order-list";
+import { json, useResource } from "@/lib/use-resource";
+import { readQuery } from "@/lib/order-list";
 
 const field = "mt-1 block h-10 w-full min-w-0 rounded-lg border border-input bg-card px-2 font-normal";
 
 export function OrdersPage({ role }: { role: Role }) {
   return (
-    <MockSessionGuard role={role}>
+    <SessionGuard role={role}>
       <Suspense fallback={<p>Loading orders…</p>}>
         <Orders role={role} />
       </Suspense>
-    </MockSessionGuard>
+    </SessionGuard>
   );
 }
 
@@ -51,19 +51,20 @@ function updateFilters(changes: Partial<Record<"q" | "status" | DateField, strin
   }
 }
 
-function OrderFilters({ supplier }: { supplier: boolean }) {
+function OrderFilters({ supplier, ref }: { supplier: boolean; ref: Ref<() => void> }) {
+  const timer = useRef<number | undefined>(undefined);
   const params = useSearchParams();
   const query = readQuery(params);
-  const timer = useRef<number | undefined>(undefined);
   const [errors, setErrors] = useState<Partial<Record<DateField, string>>>({});
   const search = useRef<HTMLInputElement>(null);
   const from = useRef<HTMLInputElement>(null);
   const to = useRef<HTMLInputElement>(null);
 
-  function cancelSearch() {
+  const cancelSearch = useCallback(() => {
     window.clearTimeout(timer.current);
     timer.current = undefined;
-  }
+  }, []);
+  useImperativeHandle(ref, () => cancelSearch, [cancelSearch]);
 
   const restoreInputs = useCallback((params: URLSearchParams) => {
     cancelSearch();
@@ -72,7 +73,7 @@ function OrderFilters({ supplier }: { supplier: boolean }) {
     if (search.current) search.current.value = restored.q;
     if (from.current) from.current.value = restored.start;
     if (to.current) to.current.value = restored.end;
-  }, []);
+  }, [cancelSearch]);
 
   useLayoutEffect(() => {
     function restore() {
@@ -83,7 +84,7 @@ function OrderFilters({ supplier }: { supplier: boolean }) {
       cancelSearch();
       window.removeEventListener("popstate", restore);
     };
-  }, [restoreInputs]);
+  }, [restoreInputs, cancelSearch]);
 
   // Also follow same-route links without clobbering an in-progress edit.
   useLayoutEffect(() => {
@@ -161,27 +162,49 @@ function OrderFilters({ supplier }: { supplier: boolean }) {
   );
 }
 
+async function loadPage(...args: Parameters<typeof json>) {
+  const [request, path, signal] = args;
+  const result = await json<OrderPage>(...args);
+  const filters = new URL(path, window.location.origin).searchParams;
+  filters.delete("page");
+  const empty = result.total === 0 && (!filters.size ||
+    (await json<OrderPage>(request, "/api/orders", signal)).total === 0);
+  return { result, empty };
+}
+
 function Orders({ role }: { role: Role }) {
   const supplier = role === "SUPPLIER";
-  const orders = workspaceOrders(useMockAccount());
+  // A delayed pushState must not supersede an in-flight detail navigation.
+  const cancelSearch = useRef<() => void>(null);
+  const leaveList = () => cancelSearch.current?.();
   const params = useSearchParams();
-  const result = listOrders(orders, readQuery(params), supplier);
-  const empty = orders.length === 0;
+  const { q, status, start, end, page } = readQuery(params);
+  const query = new URLSearchParams();
+  if (q.trim()) query.set("q", q.trim());
+  if (status) query.set("status", status);
+  if (start) query.set("start", start);
+  if (end) query.set("end", end);
+  if (page > 1) query.set("page", String(page));
+  const { data, error, retry } = useResource("/api/orders?" + query, loadPage);
+  const result = data?.result;
+  const empty = data?.empty;
 
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold">{supplier ? "Orders" : "My Orders"}</h1>
-        {!supplier && <Link href="/customer/orders/new" className={buttonVariants({ size: "lg" })}>New Order</Link>}
+        {!supplier && <Link onNavigate={leaveList} href="/customer/orders/new" className={buttonVariants({ size: "lg" })}>New Order</Link>}
       </div>
-      {!empty && <OrderFilters supplier={supplier} />}
-      <OrderTable result={result} columns={{ customerName: supplier }} detailsHref={row => `${homeRoutes[role]}/${row.orderNumber}`}
+      {!empty && <OrderFilters ref={cancelSearch} supplier={supplier} />}
+      {error ? <p role="alert">Unable to load orders. <Button onClick={retry}>Retry</Button></p>
+        : !result && <p role="status">Loading orders…</p>}
+      {result && <OrderTable onNavigate={leaveList} result={result} columns={{ customerName: supplier }} detailsHref={row => `${homeRoutes[role]}/${row.orderNumber}`}
         actionLabel={supplier ? "View Details" : "Track Order"} onPageChange={(page) => {
           const next = new URLSearchParams(window.location.search);
           next.set("page", String(page));
           navigate(next);
-        }} />
-      {result.total === 0 && (
+        }} />}
+      {result?.total === 0 && (
         <p className="rounded-lg border bg-card p-6">
           {empty ? supplier ? "No orders yet." : "No orders yet. Select New Order to create your first purchase order."
             : "No orders match these filters. Change your search or clear the filters."}

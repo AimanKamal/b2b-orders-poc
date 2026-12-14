@@ -1,3 +1,4 @@
+import { setTimeout as delay } from "node:timers/promises";
 import { execFileSync } from "node:child_process";
 import { config } from "dotenv";
 import { Client } from "pg";
@@ -48,15 +49,23 @@ export async function migrate() {
 export async function resetDatabase() {
   const client = await verifiedClient();
   try {
-    // The approved seed inserts missing records only. Clear all business tables
-    // together and restore the standalone number sequence's migration default.
-    await client.query(`
-      BEGIN;
-      TRUNCATE "OrderStatusHistory", "OrderItem", "Order", "ShippingAddress",
-               "Product", "Supplier", "Customer", "FeatureFlag";
-      ALTER SEQUENCE order_number_seq RESTART;
-      COMMIT;
-    `);
+    // A request from the previous context may still be reading related tables.
+    // Acquire every lock without waiting while holding a partial set.
+    const tables = `"Customer", "Supplier", "Product", "ShippingAddress",
+                    "Order", "OrderItem", "OrderStatusHistory", "FeatureFlag"`;
+    const deadline = Date.now() + 5000;
+    while (true) {
+      await client.query("BEGIN");
+      try {
+        await client.query(`LOCK TABLE ${tables} IN ACCESS EXCLUSIVE MODE NOWAIT`);
+        break;
+      } catch (error) {
+        await client.query("ROLLBACK");
+        if ((error as { code?: string }).code !== "55P03" || Date.now() >= deadline) throw error;
+        await delay(50);
+      }
+    }
+    await client.query(`TRUNCATE ${tables}; ALTER SEQUENCE order_number_seq RESTART; COMMIT;`);
   } finally {
     await client.end();
   }
