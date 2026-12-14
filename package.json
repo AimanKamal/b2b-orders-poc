@@ -38,6 +38,7 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "pdfjs-dist": "6.5.438",
     "prisma": "7.10.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
