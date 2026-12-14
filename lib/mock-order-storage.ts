@@ -1,5 +1,8 @@
 import { z } from "zod";
-import { orderStatusSchema, roleSchema } from "@/contracts/domain";
+import { nextStatuses } from "./order-lifecycle";
+import { readAccount } from "./mock-session";
+import supplier from "@/data/supplier.json";
+import { orderStatusSchema, roleSchema, statusUpdateSchema } from "@/contracts/domain";
 import type { PurchaseOrderInput } from "@/contracts/order-creation";
 import orders from "@/data/orders.json";
 import items from "@/data/order-items.json";
@@ -28,40 +31,81 @@ const purchases = z.array(z.object({
   [...items, ...history].every((record) => record.orderId === order.id)
 ));
 
-function readPurchases() {
-  const raw = window.localStorage.getItem(key);
-  return raw === null ? [] : purchases.parse(JSON.parse(raw));
+const ledger = z.strictObject({
+  purchases,
+  updates: z.array(z.strictObject({
+    id: z.uuid(), orderId: z.uuid(), ...eventFields, actorRole: z.literal("SUPPLIER"),
+  })),
+});
+
+// Original v1 arrays remain readable. Each supplier event doubles as the status overlay.
+function readLedger() {
+  try {
+    const raw = window.localStorage.getItem(key);
+    const data = raw === null ? [] : JSON.parse(raw);
+    const local = ledger.parse(Array.isArray(data) ? { purchases: data, updates: [] } : data);
+    const combined = orders.concat(local.purchases.map(entry => entry.order));
+    const current = new Map(combined.map(order => [order.id, order]));
+    const numbers = combined.map(order => order.orderNumber);
+    if (current.size !== combined.length || new Set(numbers).size !== combined.length) throw new Error();
+    for (const event of local.updates) {
+      const order = current.get(event.orderId);
+      if (!order || order.supplierId !== supplier.id ||
+          !nextStatuses(orderStatusSchema.parse(order.status)).includes(event.status)) throw new Error();
+      current.set(order.id, { ...order, status: event.status });
+    }
+    return { local, currentOrders: Array.from(current.values()), numbers };
+  } catch {
+    throw new Error("Cannot read saved orders. Check browser storage before submitting.");
+  }
+}
+
+function save(local: z.input<typeof ledger>) {
+  try {
+    window.localStorage.setItem(key, JSON.stringify(local));
+  } catch {
+    throw new Error("Order not saved. Check browser storage permissions and available space, then retry.");
+  }
 }
 
 export function orderCollection() {
   const seed = { orders, items, history };
   if (typeof window === "undefined") return seed;
   try {
-    const local = readPurchases();
+    const { local, currentOrders } = readLedger();
     return {
-      orders: orders.concat(local.map((entry) => entry.order)),
-      items: items.concat(local.flatMap((entry) => entry.items)),
-      history: history.concat(local.flatMap((entry) => entry.history)),
+      orders: currentOrders,
+      items: items.concat(local.purchases.flatMap(entry => entry.items)),
+      history: history.concat(local.purchases.flatMap(entry => entry.history), local.updates),
     };
   } catch {
-    return seed;
+    return { ...seed, unavailable: true };
   }
 }
 
 export function createPurchase(account: MockAccount, input: PurchaseOrderInput) {
-  let local;
-  try {
-    local = readPurchases();
-  } catch {
-    // Never overwrite unreadable purchases with a new empty collection.
-    throw new Error("Cannot read saved orders. Check browser storage before submitting.");
-  }
-  const numbers = [...orders, ...local.map(({ order }) => order)].map((order) => order.orderNumber);
+  const { local, numbers } = readLedger();
   const purchase = buildOrder(account, input, numbers);
-  try {
-    window.localStorage.setItem(key, JSON.stringify([...local, purchase]));
-  } catch {
-    throw new Error("Order not saved. Check browser storage permissions and available space, then retry.");
-  }
+  local.purchases.push(purchases.element.parse(purchase));
+  save(local);
   return purchase.order.orderNumber;
+}
+
+export function updateOrderStatus(number: string, input: unknown) {
+  const account = readAccount();
+  if (account?.role !== "SUPPLIER" || account.id !== supplier.accountId) {
+    throw new Error("Sign in as the assigned supplier.");
+  }
+  const { local, currentOrders } = readLedger();
+  const order = currentOrders.find(row => row.orderNumber === number && row.supplierId === supplier.id);
+  if (!order) throw new Error("Order unavailable. Return to Orders and try again.");
+  const parsed = statusUpdateSchema.safeParse(input);
+  if (!parsed.success || !nextStatuses(orderStatusSchema.parse(order.status)).includes(parsed.data.status)) {
+    throw new Error("This action is unavailable. Refresh to check the latest order status.");
+  }
+  local.updates.push({
+    id: crypto.randomUUID(), orderId: order.id, status: parsed.data.status,
+    createdAt: new Date().toISOString(), actorRole: "SUPPLIER",
+  });
+  save(local);
 }

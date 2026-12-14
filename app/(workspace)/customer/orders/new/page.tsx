@@ -1,13 +1,15 @@
 "use client";
 
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
 import { MockSessionGuard } from "@/components/mock-session-guard";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import products from "@/data/products.json";
 import { useMockAccount } from "@/lib/mock-session";
 import { createPurchase } from "@/lib/mock-order-storage";
+import { money } from "@/lib/order-format";
 import { customerFor, priceItems, savedAddresses } from "@/lib/order-creation";
 
 const card = "min-w-0 space-y-4 rounded-xl border bg-card p-4 sm:p-5";
@@ -63,7 +65,9 @@ function OrderForm() {
 
   return (
     <div className="space-y-4">
-      <Link className="text-sm text-primary underline" href="/customer/orders">Back to My Orders</Link>
+      <Link className={buttonVariants({ variant: "outline" })} href="/customer/orders">
+        <ArrowLeft aria-hidden /> Back to My Orders
+      </Link>
       <h1 className="text-2xl font-semibold">New Order</h1>
       <form noValidate onSubmit={submit} onChange={() => setError("")}
         className="grid items-start gap-4 text-sm xl:grid-cols-[minmax(0,1fr)_20rem]">
@@ -96,7 +100,7 @@ function OrderForm() {
                 <li key={product.id} className="flex items-center justify-between gap-2 py-2 pr-1">
                   <div>
                     <p className="font-medium">{product.name}</p>
-                    <p className="text-muted-foreground">MYR {product.unitPrice} · <span title={product.id}>{product.id.slice(0, 8)}</span></p>
+                    <p className="text-muted-foreground">{money(product.unitPrice)} · <span title={product.id}>{product.id.slice(0, 8)}</span></p>
                   </div>
                   <Button type="button" variant="outline" aria-label={`Add ${product.name}`}
                     onClick={() => {
@@ -117,7 +121,7 @@ function OrderForm() {
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <p className="font-medium">{product.name}</p>
-                      <p>MYR {product.unitPrice} each</p>
+                      <p>{money(product.unitPrice)} each</p>
                     </div>
                     <label>Quantity
                       <input className={field + " max-w-28"} inputMode="numeric" required
@@ -128,7 +132,7 @@ function OrderForm() {
                         ))} />
                     </label>
                     <div className="min-w-0 wrap-anywhere">Line total
-                      <p className="font-semibold">{line ? `MYR ${line.lineTotal}` : "—"}</p>
+                      <p className="font-semibold">{line ? money(line.lineTotal) : "—"}</p>
                     </div>
                     <Button type="button" variant="ghost" aria-label={`Remove ${product.name}`}
                       onClick={() => {
@@ -148,7 +152,7 @@ function OrderForm() {
             <div className="flex justify-between"><dt>Unique products</dt><dd>{lines.length}</dd></div>
             <div className="flex justify-between"><dt>Total quantity</dt><dd>{priced.valid ? priced.count : "—"}</dd></div>
             <div className="flex flex-wrap justify-between gap-2 border-t pt-3 text-base font-semibold">
-              <dt>Grand total</dt><dd>{priced.valid ? `MYR ${priced.totalAmount}` : "—"}</dd>
+              <dt>Grand total</dt><dd>{priced.valid ? money(priced.totalAmount) : "—"}</dd>
             </div>
           </dl>
           <p className="text-muted-foreground">Your supplier will review this purchase order for approval.</p>

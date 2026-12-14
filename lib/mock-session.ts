@@ -5,7 +5,7 @@ import { accounts, type MockAccount } from "./mock-accounts";
 
 const key = "b2b-orders.demo-account";
 
-function readAccount() {
+export function readAccount() {
   try {
     const id = sessionStorage.getItem(key);
     return accounts.find((account) => account.id === id) ?? null;

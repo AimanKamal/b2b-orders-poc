@@ -1,12 +1,11 @@
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import type { OrderPage, OrderRow } from "@/contracts/order-list";
 import { orderDate } from "@/lib/order-list";
 import { OrderStatusBadge } from "./order-status-badge";
-import { Button } from "./ui/button";
+import { Button, buttonVariants } from "./ui/button";
 
-const currency = new Intl.NumberFormat("en-MY", {
-  style: "currency", currency: "MYR", currencyDisplay: "code",
-});
+import { money } from "@/lib/order-format";
 
 type Props = {
   result: OrderPage;
@@ -45,11 +44,11 @@ export function OrderTable({ result, columns, actionLabel, detailsHref, onPageCh
                   {columns.customerName && <td>{row.customerName}</td>}
                   <td><time dateTime={row.createdAt}>{orderDate(row.createdAt)}</time></td>
                   <td className="text-right">{row.totalQuantity}</td>
-                  <td className="text-right">{currency.format(Number(row.totalAmount))}</td>
+                  <td className="text-right">{money(row.totalAmount)}</td>
                   <td><OrderStatusBadge status={row.status} /></td>
                   <td>
-                    <Link className="py-2 font-medium text-primary underline" href={detailsHref(row)}>
-                      {actionLabel}<span className="sr-only"> for {row.orderNumber}</span>
+                    <Link className={buttonVariants({ variant: "outline", size: "sm" })} href={detailsHref(row)}>
+                      {actionLabel}<span className="sr-only"> for {row.orderNumber}</span><ArrowRight aria-hidden />
                     </Link>
                   </td>
                 </tr>
