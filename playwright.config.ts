@@ -2,7 +2,7 @@ import { defineConfig } from "@playwright/test";
 
 const baseURL = "http://localhost:3100";
 const root = "build/.playwright";
-const sources = ["app", "components", "contracts", "data", "lib", "public"];
+const sources = ["app", "components", "contracts", "data", "lib", "public", "server", "generated"];
 
 export default defineConfig({
   testDir: "./tests/e2e",
