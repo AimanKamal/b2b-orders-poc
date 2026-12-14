@@ -12,3 +12,5 @@ export const orderStatusSchema = z.enum([
   "DELIVERED",
 ]);
 export type OrderStatus = z.infer<typeof orderStatusSchema>;
+
+export const statusUpdateSchema = z.strictObject({ status: orderStatusSchema });

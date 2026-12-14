@@ -1,0 +1,87 @@
+.progress,
+.history {
+  display: grid;
+  width: 100%;
+  row-gap: 24px;
+  isolation: isolate;
+}
+
+.progress {
+  padding-block: 4px;
+}
+
+.progress > li,
+.history > li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.marker {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 50%;
+}
+
+/* Connect centers across the row gap, beneath the opaque markers. */
+.progress > li:not(:last-child)::after,
+.history > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 15px;
+  top: 16px;
+  width: 2px;
+  height: calc(100% + 24px);
+  background: var(--input);
+}
+
+.progress > li[data-complete="true"]::after {
+  background: var(--primary);
+}
+
+.history > li {
+  align-items: flex-start;
+}
+
+.history > li:not(:last-child)::after {
+  background: #cbd5e1;
+}
+
+.event {
+  display: grid;
+  gap: 3px;
+}
+
+.event time {
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+}
+
+.card {
+  container-type: inline-size;
+}
+
+@container (min-width: 34rem) {
+  .progress {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+
+  .progress > li {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .progress > li:not(:last-child)::after {
+    left: 50%;
+    top: 15px;
+    width: 100%;
+    height: 2px;
+  }
+}
