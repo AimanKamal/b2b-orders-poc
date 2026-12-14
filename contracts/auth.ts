@@ -1,14 +1,22 @@
-import type { Role } from "./domain";
+import { z } from "zod";
+import { roleSchema } from "./domain";
 
-export type Identity = {
-  accountId: string;
-  role: Role;
-  companyId: string;
-  companyName: string;
-};
+const accountId = z.string().min(1).max(128).regex(/^[^\s\p{Cc}]+$/u);
 
-export type SessionClaims = {
-  accountId: string;
-  iat: number;
-  exp: number;
-};
+export const loginSchema = z.strictObject({ accountId });
+
+export const identitySchema = z.strictObject({
+  accountId,
+  role: roleSchema,
+  companyId: z.uuid(),
+  companyName: z.string().min(1),
+});
+
+export const sessionClaimsSchema = z.strictObject({
+  accountId,
+  iat: z.int().nonnegative(),
+  exp: z.int().positive(),
+});
+
+export type Identity = z.infer<typeof identitySchema>;
+export type SessionClaims = z.infer<typeof sessionClaimsSchema>;
