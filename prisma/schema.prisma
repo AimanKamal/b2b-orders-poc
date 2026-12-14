@@ -1,8 +1,111 @@
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+  provider            = "prisma-client"
+  importFileExtension = "ts"
+  output              = "../generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
+}
+
+enum OrderStatus {
+  PENDING_SUPPLIER_APPROVAL
+  ACCEPTED
+  REJECTED
+  DISPATCHED
+  IN_TRANSIT
+  DELIVERED
+}
+
+enum Role {
+  CUSTOMER
+  SUPPLIER
+}
+
+model Customer {
+  id                String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  accountId         String            @unique
+  name              String
+  shippingAddresses ShippingAddress[]
+  orders            Order[]
+}
+
+model Supplier {
+  id        String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  accountId String  @unique
+  name      String
+  orders    Order[]
+}
+
+model Product {
+  id        String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name      String
+  unitPrice Decimal     @db.Decimal(24, 2)
+  items     OrderItem[]
+}
+
+model ShippingAddress {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  customerId String   @db.Uuid
+  address    String
+  isPrimary  Boolean  @default(false)
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  orders     Order[]
+
+  // Migration also enforces one primary address per customer.
+  @@index([customerId])
+}
+
+model Order {
+  id                      String               @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orderNumber             String               @unique
+  customerId              String               @db.Uuid
+  supplierId              String               @db.Uuid
+  customerNameSnapshot    String
+  shippingAddressId       String               @db.Uuid
+  shippingAddressSnapshot String
+  createdAt               DateTime             @default(now()) @db.Timestamptz(3)
+  status                  OrderStatus          @default(PENDING_SUPPLIER_APPROVAL)
+  totalAmount             Decimal              @db.Decimal(24, 2)
+  customer                Customer             @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  supplier                Supplier             @relation(fields: [supplierId], references: [id], onDelete: Restrict)
+  shippingAddress         ShippingAddress      @relation(fields: [shippingAddressId], references: [id], onDelete: Restrict)
+  items                   OrderItem[]
+  history                 OrderStatusHistory[]
+
+  @@index([customerId, createdAt])
+  @@index([supplierId, createdAt])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model OrderItem {
+  id                  String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orderId             String  @db.Uuid
+  productId           String  @db.Uuid
+  productNameSnapshot String
+  unitPriceSnapshot   Decimal @db.Decimal(24, 2)
+  quantity            Int
+  lineTotal           Decimal @db.Decimal(24, 2)
+  order               Order   @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  product             Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  @@unique([orderId, productId])
+}
+
+/// Application operations only append events.
+model OrderStatusHistory {
+  id        String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orderId   String      @db.Uuid
+  status    OrderStatus
+  createdAt DateTime    @default(now()) @db.Timestamptz(3)
+  actorRole Role
+  order     Order       @relation(fields: [orderId], references: [id], onDelete: Restrict)
+
+  @@index([orderId, createdAt])
+}
+
+model FeatureFlag {
+  key     String  @id
+  enabled Boolean @default(false)
 }
