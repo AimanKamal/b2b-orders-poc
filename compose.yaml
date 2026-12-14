@@ -16,5 +16,40 @@ services:
       retries: 10
       start_period: 10s
 
+  init:
+    profiles: [deployment]
+    build:
+      context: .
+      target: init
+    environment:
+      DATABASE_URL: &database_url "postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  app:
+    profiles: [deployment]
+    build:
+      context: .
+      target: runtime
+    environment:
+      DATABASE_URL: *database_url
+      SESSION_SECRET: ${SESSION_SECRET:-}
+      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:${APP_PORT:-3000}}
+      DEMO_ACCOUNTS: ${DEMO_ACCOUNTS:-}
+      HOSTNAME: 0.0.0.0
+    ports:
+      - "127.0.0.1:${APP_PORT:-3000}:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/login').then(r => process.exit(r.ok ? 0 : 1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+      start_interval: 2s
+    depends_on:
+      init:
+        condition: service_completed_successfully
+
 volumes:
   postgres_data:
