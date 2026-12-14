@@ -39,7 +39,8 @@ function Catalogue() {
 function OrderForm({ products, addresses }: { products: Product[]; addresses: Address[] }) {
   const router = useRouter();
   const { account, request } = useSession();
-  const [addressId, setAddressId] = useState(() => addresses.find((a) => a.isPrimary)?.id ?? "");
+  const primaryAddressId = addresses.find((a) => a.isPrimary)?.id ?? "";
+  const [addressId, setAddressId] = useState(primaryAddressId);
   const [search, setSearch] = useState("");
   const [lines, setLines] = useState<Line[]>([]);
   const [error, setError] = useState("");
@@ -71,13 +72,18 @@ function OrderForm({ products, addresses }: { products: Product[]; addresses: Ad
         body: JSON.stringify(input.data),
       });
       const order = await response.json();
+      // Cache Components can preserve this form across client navigation.
+      setLines([]);
+      setSearch("");
+      setAddressId(primaryAddressId);
       router.replace(`/customer/orders/${order.orderNumber}`);
     } catch (cause) {
-      submitted.current = false;
-      setSaving(false);
       setError(cause instanceof ApiError && [400, 404].includes(cause.status)
         ? "Check your selected products, quantities and shipping address."
         : "Could not confirm submission. Check My Orders before submitting again.");
+    } finally {
+      submitted.current = false;
+      setSaving(false);
     }
   }
 

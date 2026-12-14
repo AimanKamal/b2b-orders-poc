@@ -1,3 +1,5 @@
+import { Client } from "pg";
+import { databaseURL } from "../../playwright/database";
 import { expect, test, type Page } from "./fixtures";
 
 const listing = "/customer/orders";
@@ -254,4 +256,88 @@ test("ORD-E12 — mobile filters, pagination and contained table scrolling", asy
   await expect.poll(overflow).toBe(0);
   await track.click();
   await expect(main.getByRole("heading")).toHaveText("Order PO-2026-0033");
+});
+
+const rice = "Jasmine rice 5 kg";
+const oats = "Rolled oats 1 kg";
+
+async function newOrder(page: Page) {
+  await page.getByRole("navigation", { name: "Workspace" }).getByRole("link", { name: "New Order" }).click();
+  await expect(page.getByRole("heading", { name: "Order summary" })).toBeVisible();
+}
+
+async function addProduct(page: Page, name: string, quantity: string) {
+  await page.getByRole("button", { name: "Add " + name }).click();
+  await page.getByRole("textbox", { name: "Quantity for " + name }).fill(quantity);
+}
+
+const submitOrder = (page: Page) => page.getByRole("button", { name: "Submit Purchase Order" });
+
+async function createOrder(page: Page) {
+  await expect(submitOrder(page)).toBeEnabled();
+  await submitOrder(page).click();
+  await expect(page).toHaveURL(/\/customer\/orders\/PO-\d{4}-\d+$/);
+  const number = page.url().split("/").pop()!;
+  await expect(page.getByRole("heading", { name: "Order " + number })).toBeVisible();
+  return number;
+}
+
+test("CRT-E01 — successful submission resets the form", async ({ page }) => {
+  await signIn(page);
+  await newOrder(page);
+  await page.getByRole("radio", { name: /Jalan Nest/ }).check();
+  await addProduct(page, rice, "2");
+  await createOrder(page);
+  await newOrder(page);
+  await expect.soft(page.getByRole("textbox", { name: /Quantity for/ })).toHaveCount(0);
+  await expect.soft(page.locator("form:visible dd").last()).toHaveText("MYR 0.00");
+  await expect.soft(page.getByRole("radio", { name: /Primary/ })).toBeChecked();
+  await expect.soft(page.getByRole("button", { name: /Submitting/ })).toHaveCount(0);
+  await addProduct(page, oats, "3");
+  await expect(submitOrder(page)).toBeEnabled();
+});
+
+test("CRT-E02 — consecutive purchase creation", async ({ page }) => {
+  await signIn(page);
+  await newOrder(page);
+  await addProduct(page, rice, "2");
+  const first = await createOrder(page);
+  await newOrder(page);
+  await addProduct(page, oats, "3");
+  const second = await createOrder(page);
+  expect(second).not.toBe(first);
+
+  const client = new Client({ connectionString: databaseURL });
+  await client.connect();
+  try {
+    const { rows } = await client.query(`
+      SELECT "orderNumber", "customerNameSnapshot", "totalAmount", "productNameSnapshot", quantity, "lineTotal"
+      FROM "Order" o JOIN "OrderItem" i ON i."orderId" = o.id
+      WHERE "orderNumber" IN ($1, $2)
+    `, [first, second]);
+    expect(rows).toHaveLength(2);
+    expect(rows).toEqual(expect.arrayContaining([
+      { orderNumber: first, customerNameSnapshot: "Fern & Finch Retail", totalAmount: "51.80",
+        productNameSnapshot: rice, quantity: 2, lineTotal: "51.80" },
+      { orderNumber: second, customerNameSnapshot: "Fern & Finch Retail", totalAmount: "38.40",
+        productNameSnapshot: oats, quantity: 3, lineTotal: "38.40" },
+    ]));
+  } finally {
+    await client.end();
+  }
+});
+
+test("CRT-E03 — recoverable submission failure preserves form", async ({ page }) => {
+  await signIn(page);
+  await newOrder(page);
+  const alternate = page.getByRole("radio", { name: /Jalan Nest/ });
+  await alternate.check();
+  await addProduct(page, rice, "2");
+  await page.route("**/api/orders", route => route.request().method() === "POST"
+    ? route.fulfill({ status: 400, json: {} }) : route.continue(), { times: 1 });
+  await submitOrder(page).click();
+  await expect(page.locator("form").getByRole("alert")).toContainText("Check your selected products, quantities and shipping address.");
+  await expect(page.getByRole("textbox", { name: "Quantity for " + rice })).toHaveValue("2");
+  await expect(alternate).toBeChecked();
+  await createOrder(page);
 });
