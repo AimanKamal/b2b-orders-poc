@@ -1,0 +1,113 @@
+name: Continuous Integration
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci_only
+          POSTGRES_DB: b2b_orders_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U ci -d b2b_orders_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      DATABASE_URL: postgresql://ci:ci_only@127.0.0.1:5432/b2b_orders_ci
+      TEST_DATABASE_URL: postgresql://ci:ci_only@127.0.0.1:5432/b2b_orders_auth_test
+      APP_ORIGIN: http://localhost:3100
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 24 and npm cache
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Generate ephemeral session secret
+        run: |
+          secret=$(openssl rand -hex 32)
+          echo "::add-mask::$secret"
+          echo "SESSION_SECRET=$secret" >> "$GITHUB_ENV"
+
+      - name: Generate Prisma client
+        run: npx --no-install prisma generate
+
+      - name: Create dedicated integration database
+        run: docker exec "${{ job.services.postgres.id }}" createdb -U ci b2b_orders_auth_test
+
+      - name: Migrate and seed application database
+        run: |
+          npx --no-install prisma migrate deploy
+          npx --no-install prisma db seed
+
+      - name: Migrate and seed integration database
+        env:
+          DATABASE_URL: ${{ env.TEST_DATABASE_URL }}
+        run: |
+          npx --no-install prisma migrate deploy
+          npx --no-install prisma db seed
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Generate Next.js route types
+        run: npx --no-install next typegen
+
+      - name: Check TypeScript
+        run: npx --no-install tsc --noEmit
+
+      - name: Run Vitest unit and integration tests
+        env:
+          APP_ORIGIN: https://shop.example
+        run: npm test
+
+      - name: Install Chromium and Linux dependencies
+        run: npx --no-install playwright install --with-deps chromium
+
+      - name: Run Playwright against isolated server
+        id: playwright
+        run: npm run test:e2e
+
+      - name: Upload failed Playwright report and traces
+        if: failure() && steps.playwright.outcome == 'failure'
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-failure
+          path: |
+            playwright-report/index.html
+            playwright-report/data/*.zip
+            test-results/**/trace.zip
+            test-results/**/error-context.md
+          retention-days: 3
+
+      - name: Build production application
+        run: npm run build
