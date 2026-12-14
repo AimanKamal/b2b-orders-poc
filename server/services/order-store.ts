@@ -27,8 +27,8 @@ function serialize(order: Prisma.OrderGetPayload<{ include: typeof relations }>)
   };
 }
 
-export async function getOrder(identity: Identity, id: string) {
-  const order = await db.order.findFirst({ where: { id, ...scope(identity) }, include: relations });
+export async function getOrder(identity: Identity, id: string, client: Prisma.TransactionClient = db) {
+  const order = await client.order.findFirst({ where: { id, ...scope(identity) }, include: relations });
   return order && serialize(order);
 }
 
