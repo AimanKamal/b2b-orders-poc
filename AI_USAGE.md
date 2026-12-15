@@ -52,6 +52,16 @@ I approved the three regression scenarios above. Two reproduced the defect befor
 
 Regression verification and my follow-up acceptance check confirmed the correction. The important gap was the second visit. Testing that a purchase reached its detail page had said nothing about what happened when the customer started another order.
 
+## AI-Assisted Video Production
+
+I directed [B2B Orders: Beyond the Interface](https://youtu.be/I79-KejrCeE) as a separate portfolio project after developing B2B Orders. **ChatGPT** helped me shape the creative direction, write the narration, develop the storyboard and refine the visuals. **Google Gemini TTS** generated the English narration. **Codex** assembled the narration master using a corrected opening for the pronunciation of my name, Aiman Kamal. I approved the narration.
+
+Codex inspected the application source code, reconstructed the interfaces in React and animated them programmatically using Remotion. We used no screen recordings. The technical visualizations drew on the implementation, business rules and automated tests. For example, the animation of competing supplier decisions shows how a conditional update lets one request succeed while the other receives an HTTP 409 conflict response.
+
+I reviewed the first cut and found that some highlights missed their controls, including the Add button. I asked Codex to anchor the outlines to the controls and simplify the editorial typography. I also asked for two changes to make the story clearer. The snapshot animation now shows the live price and address changing while the order keeps its original values. A circular workflow places human direction at the center and shows how verification feeds back into defining behavior.
+
+When I reviewed the second cut, I found some transitions abrupt and wanted a clearer guide to the next interaction. Codex choreographed a cursor using the positions of the reconstructed controls and synchronized the highlights with pointer movement, clicks and text entry. Codex also adjusted the visual pacing so the camera could settle before an interaction and viewers could see the result before the next transition. The approved narration stayed unchanged. I reviewed the final cut and published the video on YouTube.
+
 ## Accountability
 
 AI can produce plausible explanations based on incorrect assumptions, leave work incomplete or overlook edge cases. I used explicit acceptance criteria, approved scenarios, RED evidence, regression runs and manual checks to challenge those assumptions. Small checkpoints limited the scope of each review. Passing checks provide evidence for the paths exercised. They cannot establish that every workflow is correct. I remain responsible for deciding what to release.

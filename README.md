@@ -2,6 +2,16 @@
 
 A full-stack proof of concept for customers and a wholesale supplier who need a shared record of purchase orders and deliveries. Customers order catalog products, track shipments and download invoices. The supplier accepts or rejects each order and records dispatch, transit and delivery. The engineering focus is company-scoped access, consistent financial records and an audit trail that stays in sync with each decision.
 
+## Video Walkthrough
+
+**B2B Orders: Beyond the Interface**
+
+A narrated walkthrough of the application that follows a purchase order through its lifecycle before exploring the architecture, data integrity mechanisms, automated testing and AI-assisted development process.
+
+[Watch the video on YouTube](https://youtu.be/I79-KejrCeE)
+
+The video itself was produced with the assistance of AI. Rather than recording the running application, its interfaces were reconstructed directly from the application's source code and animated programmatically using Remotion.
+
 ## Quick start
 
 ### 1. Install two tools
